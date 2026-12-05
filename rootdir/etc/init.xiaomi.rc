@@ -12,6 +12,15 @@
 on property:vendor.all.modules.ready=1
     exec_background u:r:vendor_qti_init_shell_bg:s0 -- /vendor/bin/init.qti.write.sh /sys/kernel/boot_adsp/boot 1
 
+# The ADSP firmware (adsp.mdt) only gets loaded ~7 s after the ADSP is powered up
+# because ueventd's firmware fallback is late, so the ADSP really boots after the
+# sensors multihal HAL has started. sensors.ssc waits 8 s for the SSC QMI service,
+# gives up, and only the two Xiaomi/Lineage software sensors get registered.
+# Once boot has completed the ADSP and SSC are up, so restart the HAL to let
+# sensors.ssc register the real sensors (accelerometer, light, proximity, ...).
+on property:sys.boot_completed=1
+    restart vendor.sensors-hal-multihal
+
 on post-fs-data
     mkdir /data/vendor/misc 01771 system system
     mkdir /data/vendor/misc/xiaomi-fp 0770 system system
