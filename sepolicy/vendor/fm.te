@@ -21,3 +21,8 @@
 
   # VINTF manifest
   hal_attribute_hwservice(vendor_hal_fm, vendor_hal_fm_hwservice)
+
+  # FM app (vendor_fm_app, defined in device/qcom/sepolicy_vndr): allow it to use the
+  # network (DNS + sockets). Needed for the automatic station logo lookup; without it
+  # getaddrinfo() fails with EACCES even though the app holds INTERNET.
+  net_domain(vendor_fm_app)
