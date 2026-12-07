@@ -1,0 +1,13 @@
+# FM app (vendor_fm_app) network access.
+#
+# vendor_fm_app is declared in the system_ext policy (device/qcom/sepolicy,
+# generic/public/fm_app.te), so the net_domain attribute has to be granted here in the
+# system_ext private policy. Granting it from the vendor policy only reaches the
+# versioned alias (vendor_fm_app_202604) and has no effect.
+#
+# Needed for the automatic station logo lookup: without it getaddrinfo() fails with
+# EACCES (udp_socket create denied) even though the app holds INTERNET.
+net_domain(vendor_fm_app)
+
+# resolver reads /system/etc/hosts and locks it
+allow vendor_fm_app system_file:file lock;
