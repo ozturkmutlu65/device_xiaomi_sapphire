@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Refresh rate</string>
+    <string name="rate_60">60 Hz</string>
+    <string name="rate_90">90 Hz (experimental)</string>
+    <string name="rate_120">120 Hz</string>
+    <string name="rate_90_note">90 Hz may cause screen flicker on some panels. If you notice it, switch back to 60 or 120 Hz.</string>
+    <string name="write_failed">Could not change the refresh rate</string>
+    <string name="tile_label"><xliff:g xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2" id="hz">%1$d</xliff:g> Hz</string>
+</resources>
