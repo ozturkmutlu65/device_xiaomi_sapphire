@@ -1,1 +1,3 @@
 user=_app seinfo=platform name=com.qualcomm.qti.poweroffalarm domain=platform_app type=app_data_file levelFrom=all
+# Wave FM radio (packages/apps/Wave): same domain as FM2, so it may use the FM HAL
+user=_app isPrivApp=true name=com.android.wave domain=vendor_fm_app type=app_data_file levelFrom=all
