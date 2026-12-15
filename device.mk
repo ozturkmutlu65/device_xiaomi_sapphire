@@ -588,13 +588,15 @@ PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/xiaomi
 
-# FM
+# FM: Wave (packages/apps/Wave) in place of FM2
 PRODUCT_PACKAGES += \
-    FM2 \
-    privapp_whitelist_com.caf.fmradio.xml \
     qcom.fmradio \
     qcom.fmradio.xml \
     Wave
+
+# Music: Rhythm (packages/apps/Rhythm) in place of Twelve
+PRODUCT_PACKAGES += \
+    Rhythm
 
 # Telephony
 PRODUCT_PACKAGES += \
