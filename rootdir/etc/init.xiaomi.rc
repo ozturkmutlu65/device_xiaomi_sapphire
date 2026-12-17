@@ -12,10 +12,14 @@
 on property:vendor.all.modules.ready=1
     exec_background u:r:vendor_qti_init_shell_bg:s0 -- /vendor/bin/init.qti.write.sh /sys/kernel/boot_adsp/boot 1
 
-# Do not restart the sensors multihal HAL after boot: on Android 17 SensorService
-# aborts system_server when the sensor list changes ("Sensor handles changed,
-# cannot re-enable sensors."), which soft-reboots the device and leaves the
-# fingerprint HAL disconnected from the new system_server.
+# Let the kernel load DSP firmware directly from the modem partition. Without
+# this the direct load of adsp.mdt fails and falls back to ueventd, which only
+# serves it ~7.5 s later, so the ADSP (and the SSC sensors on it) comes up after
+# sensors.ssc has given up waiting for the sensors QMI service. Restarting the
+# sensors HAL after boot is not an option on Android 17: SensorService aborts
+# system_server when the sensor list changes ("Sensor handles changed").
+on early-init
+    write /sys/module/firmware_class/parameters/path /vendor/firmware_mnt/image
 
 on post-fs-data
     mkdir /data/vendor/misc 01771 system system
