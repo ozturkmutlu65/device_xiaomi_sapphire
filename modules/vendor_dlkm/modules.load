@@ -49,7 +49,6 @@ audio_pkt_dlkm.ko
 audio_prm_dlkm.ko
 battery_auth_class.ko
 auth_battery.ko
-aux-hpd-bridge.ko
 lct_audio_info_dlkm.ko
 fs1815_dlkm.ko
 aw87xxx_dlkm.ko
@@ -142,8 +141,6 @@ glink_probe.ko
 gnss.ko
 gpucc-khaje.ko
 gsim.ko
-gzvm.ko
-pwrseq-core.ko
 hci_uart.ko
 qseecom_dlkm.ko
 hdcp_qseecom_dlkm.ko
