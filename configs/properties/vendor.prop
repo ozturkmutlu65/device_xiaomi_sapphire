@@ -214,6 +214,9 @@ ro.frp.pst=/dev/block/bootdevice/by-name/frp
 # Fingerprint
 ro.hardware.fp.sideCap=true
 
+# Gatekeeper
+vendor.gatekeeper.is_security_level_spu=0
+
 # Graphics
 graphics.gpu.profiler.support=true
 ro.hardware.egl=adreno
@@ -222,9 +225,6 @@ ro.opengles.version=196610
 
 # Keystore
 ro.hardware.keystore_desede=true
-
-# Log
-ro.control_privapp_permissions=enforce
 
 # Media
 vendor.mm.enable.qcom_parser=16711663

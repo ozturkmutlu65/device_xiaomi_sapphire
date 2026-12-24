@@ -88,7 +88,10 @@ TARGET_RECOVERY_DEVICE_MODULES := init_sapphire
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_KERNEL_PAGESIZE := 4096
+# releasetools of ArrowOS always writes gzip ramdisks
+ifeq ($(wildcard vendor/arrow),)
 BOARD_RAMDISK_USE_LZ4 := true
+endif
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 
 BOARD_BOOT_HEADER_VERSION := 4
