@@ -1,0 +1,99 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mutlu <ozturkmutlu65@gmail.com>
+Date: Thu, 24 Dec 2026 11:47:10 +0300
+Subject: [PATCH] SystemUI: Align the keyguard status bar with the home one
+
+PhoneStatusBarView defaults LEFT_PADDING and RIGHT_PADDING to 0dp. The
+keyguard one took status_bar_padding_start/end in pixels and used them as
+dp, and kept a margin after the system icons on top of that.
+---
+ .../res/layout/keyguard_status_bar.xml        |  1 -
+ .../phone/KeyguardStatusBarView.java          | 26 ++++++-------------
+ 2 files changed, 8 insertions(+), 19 deletions(-)
+
+diff --git a/packages/SystemUI/res/layout/keyguard_status_bar.xml b/packages/SystemUI/res/layout/keyguard_status_bar.xml
+index 18b2409..7a550da 100644
+--- a/packages/SystemUI/res/layout/keyguard_status_bar.xml
++++ b/packages/SystemUI/res/layout/keyguard_status_bar.xml
+@@ -45,7 +45,6 @@
+         <FrameLayout android:id="@+id/system_icons_container"
+             android:layout_width="wrap_content"
+             android:layout_height="match_parent"
+-            android:layout_marginEnd="@dimen/status_bar_padding_end"
+             android:gravity="center_vertical|end">
+             <include layout="@layout/system_icons" />
+         </FrameLayout>
+diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java
+index 030ebcf..586e977 100644
+--- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/KeyguardStatusBarView.java
+@@ -89,12 +89,9 @@ public class KeyguardStatusBarView extends RelativeLayout implements Callbacks,
+ 
+     private boolean mIsPrivacyDotEnabled;
+     private int mSystemIconsSwitcherHiddenExpandedMargin;
+-    private int mStatusBarPaddingEnd;
+     private int mMinDotWidth;
+-    private int mLeftPad = getResources().getDimensionPixelSize(
+-                R.dimen.status_bar_padding_start);
+-    private int mRightPad = getResources().getDimensionPixelSize(
+-                R.dimen.status_bar_padding_end);
++    private int mLeftPad;
++    private int mRightPad;
+     private View mSystemIconsContainer;
+ 
+     private View mCutoutSpace;
+@@ -191,8 +188,6 @@ public class KeyguardStatusBarView extends RelativeLayout implements Callbacks,
+         Resources res = getResources();
+         mSystemIconsSwitcherHiddenExpandedMargin = res.getDimensionPixelSize(
+                 R.dimen.system_icons_switcher_hidden_expanded_margin);
+-        mStatusBarPaddingEnd = res.getDimensionPixelSize(
+-                R.dimen.status_bar_padding_end);
+         mMinDotWidth = res.getDimensionPixelSize(
+                 R.dimen.ongoing_appops_dot_min_padding);
+         mCutoutSideNudge = getResources().getDimensionPixelSize(
+@@ -205,18 +200,15 @@ public class KeyguardStatusBarView extends RelativeLayout implements Callbacks,
+ 
+     @Override
+     public void onTuningChanged(String key, String newValue) {
+-        int statusBarPaddingStart = getResources().getDimensionPixelSize(
+-                R.dimen.status_bar_padding_start);
+-        int statusBarPaddingEnd = getResources().getDimensionPixelSize(
+-                R.dimen.status_bar_padding_end);
++        // The settings are in dp. Same default as PhoneStatusBarView
+         if (LEFT_PADDING.equals(key)) {
+-            int mLPadding = TunerService.parseInteger(newValue, statusBarPaddingStart);
++            int mLPadding = TunerService.parseInteger(newValue, 0);
+             mLeftPad = Math.round(TypedValue.applyDimension(
+                 TypedValue.COMPLEX_UNIT_DIP, mLPadding,
+                 getResources().getDisplayMetrics()));
+             updateStatusBarLRPaddings();
+         } else if (RIGHT_PADDING.equals(key)) {
+-            int mRPadding = TunerService.parseInteger(newValue, statusBarPaddingEnd);
++            int mRPadding = TunerService.parseInteger(newValue, 0);
+             mRightPad = Math.round(TypedValue.applyDimension(
+                 TypedValue.COMPLEX_UNIT_DIP, mRPadding,
+                 getResources().getDisplayMetrics()));
+@@ -263,17 +255,15 @@ public class KeyguardStatusBarView extends RelativeLayout implements Callbacks,
+         LinearLayout.LayoutParams lp =
+                 (LinearLayout.LayoutParams) mSystemIconsContainer.getLayoutParams();
+ 
+-        // Use status_bar_padding_end to replace original
+-        // system_icons_super_container_avatarless_margin_end to prevent different end alignment
+-        // between PhoneStatusBarView and KeyguardStatusBarView
+-        int baseMarginEnd = mStatusBarPaddingEnd;
++        // The end padding is on mStatusIconArea, see updateStatusBarLRPaddings
++        int baseMarginEnd = 0;
+         int marginEnd =
+                 mKeyguardUserSwitcherEnabled ? mSystemIconsSwitcherHiddenExpandedMargin
+                         : baseMarginEnd;
+ 
+         // Align PhoneStatusBar right margin/padding, only use
+         // 1. status bar layout: mPadding(consider round_corner + privacy dot)
+-        // 2. icon container: R.dimen.status_bar_padding_end
++        // 2. icon area: mRightPad
+ 
+         if (marginEnd != lp.getMarginEnd()) {
+             lp.setMarginEnd(marginEnd);
+-- 
+2.43.0
+

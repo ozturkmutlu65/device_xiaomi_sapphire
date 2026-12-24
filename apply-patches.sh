@@ -23,6 +23,10 @@ find . -name "*.patch" | sort | while read -r patch; do
         echo "-- ${project}: not in this tree, skipped"
         continue
     fi
+    if [[ "${patch}" == *.arrow.patch && ! -d "${ANDROID_ROOT}/vendor/arrow" ]]; then
+        echo "-- ${project}: only for ArrowOS, skipped"
+        continue
+    fi
     cd "${ANDROID_ROOT}/${project}"
     if git apply --reverse --check "${file}" 2> /dev/null; then
         echo "-- ${project}: already applied"
