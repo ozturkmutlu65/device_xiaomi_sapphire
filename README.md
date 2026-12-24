@@ -1,4 +1,4 @@
-# Redmi Note 13 4G (sapphire / sapphiren) - Android 13 (LineageOS 20)
+# Redmi Note 13 4G (sapphire / sapphiren) - Android 13 (ArrowOS 13.1, LineageOS 20)
 
 | | |
 | --- | --- |
@@ -8,13 +8,32 @@
 
 ## Status
 
-Checked against the lineage-20 sources: SELinux policy, VINTF, blob dependencies,
+Checked against the ArrowOS-T arrow-13.1 and lineage-20 sources: SELinux policy, VINTF, blob dependencies,
 overlays. **Not built or booted yet.**
 
 Left out for now: Wi-Fi Display, Dolby, tethering offload (IPACM), screen-off UDFPS,
 MIUI camera.
 
-## Build
+## Build ArrowOS 13.1
+
+```bash
+mkdir -p ~/arrow && cd ~/arrow
+repo init -u https://github.com/ArrowOS-T/android_manifest.git -b arrow-13.1 --git-lfs --depth=1
+mkdir -p .repo/local_manifests
+curl -o .repo/local_manifests/sapphire.xml \
+    https://raw.githubusercontent.com/ozturkmutlu65/device_xiaomi_sapphire/lineage-20/local_manifests/arrow.xml
+repo sync -c -j8 --force-sync --no-clone-bundle --no-tags
+
+device/xiaomi/sapphire/apply-patches.sh   # again after every repo sync
+
+source build/envsetup.sh
+lunch arrow_sapphire-userdebug            # export ARROW_GAPPS=true first for GApps
+m bacon
+```
+
+ArrowOS has no Lineage Health, so charging control is only in the LineageOS build.
+
+## Build LineageOS 20
 
 ```bash
 mkdir -p ~/los20 && cd ~/los20

@@ -1,0 +1,188 @@
+From 29922fb82d62331f498c6325bbf1aadad1370896 Mon Sep 17 00:00:00 2001
+From: Mutlu <ozturkmutlu65@gmail.com>
+Date: Thu, 24 Dec 2026 05:59:34 +0300
+Subject: [PATCH] arrow: Add support for bengal on the 5.15 kernel
+
+SM6225-AD (khaje) ships as bengal with a 5.15 kernel. Select the 5.15 feature
+set and the sm6225 HALs when TARGET_BOARD_SUFFIX is _515, add the soong defaults
+that the lineage-20.0 display headers need, and honour TARGET_NO_KERNEL_OVERRIDE.
+---
+ build/soong/Android.bp     | 17 +++++++++++++++
+ build/tasks/kernel.mk      |  3 +++
+ config/BoardConfigQcom.mk  | 42 ++++++++++++++++++++++++++++++++------
+ config/BoardConfigSoong.mk |  3 +++
+ 4 files changed, 59 insertions(+), 6 deletions(-)
+
+diff --git a/build/soong/Android.bp b/build/soong/Android.bp
+index fa52bdf..0b253b3 100644
+--- a/build/soong/Android.bp
++++ b/build/soong/Android.bp
+@@ -83,6 +83,23 @@ gralloc_10_usage_bits {
+     },
+ }
+ 
++soong_config_module_type {
++    name: "gralloc_handle_custom_content_md_reserved_size",
++    module_type: "cc_defaults",
++    config_namespace: "arrowGlobalVars",
++    bool_variables: ["gralloc_handle_has_custom_content_md_reserved_size"],
++    properties: ["export_cflags"],
++}
++
++gralloc_handle_custom_content_md_reserved_size {
++    name: "gralloc_handle_has_custom_content_md_reserved_size_defaults",
++    soong_config_variables: {
++        gralloc_handle_has_custom_content_md_reserved_size: {
++            export_cflags: ["-DGRALLOC_HANDLE_HAS_CUSTOM_CONTENT_MD_RESERVED_SIZE"],
++        },
++    },
++}
++
+ soong_config_module_type {
+     name: "gralloc_handle_reserved_size",
+     module_type: "cc_defaults",
+diff --git a/build/tasks/kernel.mk b/build/tasks/kernel.mk
+index 6ddd957..e01c999 100644
+--- a/build/tasks/kernel.mk
++++ b/build/tasks/kernel.mk
+@@ -68,6 +68,7 @@
+ #   TARGET_FORCE_PREBUILT_KERNEL       = Optional, use TARGET_PREBUILT_KERNEL even if
+ #                                          kernel sources are present
+ 
++ifneq ($(TARGET_NO_KERNEL_OVERRIDE),true)
+ ifneq ($(TARGET_NO_KERNEL),true)
+ 
+ ## Externally influenced variables
+@@ -561,3 +562,5 @@ dtboimage: $(INSTALLED_DTBOIMAGE_TARGET)
+ dtbimage: $(INSTALLED_DTBIMAGE_TARGET)
+ 
+ endif # TARGET_NO_KERNEL
++
++endif # TARGET_NO_KERNEL_OVERRIDE
+diff --git a/config/BoardConfigQcom.mk b/config/BoardConfigQcom.mk
+index 3b6a199..92d8a4c 100644
+--- a/config/BoardConfigQcom.mk
++++ b/config/BoardConfigQcom.mk
+@@ -15,8 +15,15 @@ UM_4_9_FAMILY := sdm845 sdm710
+ UM_4_14_FAMILY := $(MSMNILE) $(MSMSTEPPE) $(TRINKET) $(ATOLL)
+ UM_4_19_FAMILY := $(KONA) $(LITO) $(BENGAL)
+ UM_5_4_FAMILY := $(LAHAINA) $(HOLI)
+-UM_PLATFORMS := $(UM_3_18_FAMILY) $(UM_4_4_FAMILY) $(UM_4_9_FAMILY) $(UM_4_14_FAMILY) $(UM_4_19_FAMILY) $(UM_5_4_FAMILY)
+-QSSI_SUPPORTED_PLATFORMS := $(UM_4_9_FAMILY) $(UM_4_14_FAMILY) $(UM_4_19_FAMILY) $(UM_5_4_FAMILY)
++
++# bengal on the 5.15 kernel (SM6225-AD / khaje) uses the 5.15 stack
++ifeq ($(TARGET_BOARD_PLATFORM)$(TARGET_BOARD_SUFFIX),bengal_515)
++UM_4_19_FAMILY := $(KONA) $(LITO)
++UM_5_15_FAMILY := $(BENGAL)
++endif
++
++UM_PLATFORMS := $(UM_3_18_FAMILY) $(UM_4_4_FAMILY) $(UM_4_9_FAMILY) $(UM_4_14_FAMILY) $(UM_4_19_FAMILY) $(UM_5_4_FAMILY) $(UM_5_15_FAMILY)
++QSSI_SUPPORTED_PLATFORMS := $(UM_4_9_FAMILY) $(UM_4_14_FAMILY) $(UM_4_19_FAMILY) $(UM_5_4_FAMILY) $(UM_5_15_FAMILY)
+ 
+ ifneq (, $(filter true, $(TARGET_USES_UM_4_19) $(TARGET_USES_UM_4_9)))
+     QSSI_SUPPORTED_PLATFORMS += $(TARGET_BOARD_PLATFORM)
+@@ -34,7 +41,11 @@ SOONG_CONFIG_qtidisplay += \
+     llvmsa \
+     gralloc4 \
+     udfps \
+-    default
++    default \
++    displayconfig_enabled \
++    var1 \
++    var2 \
++    var3
+ 
+ # Set default values for qtidisplay config
+ SOONG_CONFIG_qtidisplay_drmpp ?= false
+@@ -43,6 +54,15 @@ SOONG_CONFIG_qtidisplay_llvmsa ?= false
+ SOONG_CONFIG_qtidisplay_gralloc4 ?= false
+ SOONG_CONFIG_qtidisplay_udfps ?= false
+ SOONG_CONFIG_qtidisplay_default ?= true
++SOONG_CONFIG_qtidisplay_displayconfig_enabled ?= false
++SOONG_CONFIG_qtidisplay_var1 ?= false
++SOONG_CONFIG_qtidisplay_var2 ?= false
++SOONG_CONFIG_qtidisplay_var3 ?= false
++
++# Add rmnetctl to soong config namespaces
++SOONG_CONFIG_NAMESPACES += rmnetctl
++SOONG_CONFIG_rmnetctl += old_rmnet_data
++SOONG_CONFIG_rmnetctl_old_rmnet_data ?= true
+ 
+ # Tell HALs that we're compiling an AOSP build with an in-line kernel
+ TARGET_COMPILE_WITH_MSM_KERNEL := true
+@@ -57,16 +77,24 @@ TARGET_USES_QCOM_MM_AUDIO := true
+ TARGET_USES_COLOR_METADATA := true
+ 
+ # Enable DRM PP driver on UM platforms that support it
+-ifneq ($(filter $(UM_4_9_FAMILY) $(UM_4_14_FAMILY) $(UM_4_19_FAMILY) $(UM_5_4_FAMILY),$(TARGET_BOARD_PLATFORM)),)
++ifneq ($(filter $(UM_4_9_FAMILY) $(UM_4_14_FAMILY) $(UM_4_19_FAMILY) $(UM_5_4_FAMILY) $(UM_5_15_FAMILY),$(TARGET_BOARD_PLATFORM)),)
+     SOONG_CONFIG_qtidisplay_drmpp := true
+     TARGET_USES_DRM_PP := true
+ endif
+ 
+ # Enable Gralloc4 on UM platforms that support it
+-ifneq ($(filter $(UM_5_4_FAMILY),$(TARGET_BOARD_PLATFORM)),)
++ifneq ($(filter $(UM_5_4_FAMILY) $(UM_5_15_FAMILY),$(TARGET_BOARD_PLATFORM)),)
+     SOONG_CONFIG_qtidisplay_gralloc4 := true
+ endif
+ 
++# 5.15 platforms use the AR audio HAL, the full gralloc handle and the new rmnet driver
++ifneq ($(filter $(UM_5_15_FAMILY),$(TARGET_BOARD_PLATFORM)),)
++    TARGET_USES_QCOM_AUDIO_AR ?= true
++    TARGET_GRALLOC_HANDLE_HAS_CUSTOM_CONTENT_MD_RESERVED_SIZE ?= true
++    TARGET_GRALLOC_HANDLE_HAS_RESERVED_SIZE ?= true
++    SOONG_CONFIG_rmnetctl_old_rmnet_data := false
++endif
++
+ # Mark GRALLOC_USAGE_PRIVATE_WFD as valid gralloc bits
+ TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS ?= 0
+ TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS += | (1 << 10)
+@@ -74,7 +102,7 @@ TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS += | (1 << 13)
+ TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS += | (1 << 21)
+ 
+ # Mark GRALLOC_USAGE_PRIVATE_HEIF_VIDEO as valid gralloc bits on UM platforms that support it
+-ifneq ($(filter $(UM_4_9_FAMILY) $(UM_4_14_FAMILY) $(UM_4_19_FAMILY) $(UM_5_4_FAMILY),$(TARGET_BOARD_PLATFORM)),)
++ifneq ($(filter $(UM_4_9_FAMILY) $(UM_4_14_FAMILY) $(UM_4_19_FAMILY) $(UM_5_4_FAMILY) $(UM_5_15_FAMILY),$(TARGET_BOARD_PLATFORM)),)
+     TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS += | (1 << 27)
+ endif
+ 
+@@ -98,6 +126,8 @@ else ifneq ($(filter $(UM_4_19_FAMILY),$(TARGET_BOARD_PLATFORM)),)
+     QCOM_HARDWARE_VARIANT := sm8250
+ else ifneq ($(filter $(UM_5_4_FAMILY),$(TARGET_BOARD_PLATFORM)),)
+     QCOM_HARDWARE_VARIANT := sm8350
++else ifneq ($(filter $(UM_5_15_FAMILY),$(TARGET_BOARD_PLATFORM)),)
++    QCOM_HARDWARE_VARIANT := sm6225
+ else
+     MSM_VIDC_TARGET_LIST := $(TARGET_BOARD_PLATFORM)
+     QCOM_HARDWARE_VARIANT := $(TARGET_BOARD_PLATFORM)
+diff --git a/config/BoardConfigSoong.mk b/config/BoardConfigSoong.mk
+index d2e789a..bcc845a 100644
+--- a/config/BoardConfigSoong.mk
++++ b/config/BoardConfigSoong.mk
+@@ -32,6 +32,7 @@ SOONG_CONFIG_arrowGlobalVars += \
+     additional_gralloc_10_usage_bits \
+     disable_bluetooth_le_read_buffer_size_v2 \
+     disable_bluetooth_le_set_host_feature \
++    gralloc_handle_has_custom_content_md_reserved_size \
+     gralloc_handle_has_reserved_size \
+     target_init_vendor_lib \
+     target_inputdispatcher_skip_event_key \
+@@ -57,6 +58,7 @@ endif
+ 
+ # Soong bool variables
+ SOONG_CONFIG_arrowGlobalVars_aapt_version_code := $(shell date -u +%Y%m%d)
++SOONG_CONFIG_arrowGlobalVars_gralloc_handle_has_custom_content_md_reserved_size := $(TARGET_GRALLOC_HANDLE_HAS_CUSTOM_CONTENT_MD_RESERVED_SIZE)
+ SOONG_CONFIG_arrowGlobalVars_gralloc_handle_has_reserved_size := $(TARGET_GRALLOC_HANDLE_HAS_RESERVED_SIZE)
+ SOONG_CONFIG_arrowNvidiaVars_uses_nvidia_enhancements := $(NV_ANDROID_FRAMEWORK_ENHANCEMENTS)
+ SOONG_CONFIG_arrowQcomVars_supports_extended_compress_format := $(AUDIO_FEATURE_ENABLED_EXTENDED_COMPRESS_FORMAT)
+@@ -66,6 +68,7 @@ SOONG_CONFIG_arrowGlobalVars_uses_miui_camera := $(TARGET_USES_MIUI_CAMERA)
+ 
+ # Set default values
+ TARGET_ADDITIONAL_GRALLOC_10_USAGE_BITS ?= 0
++TARGET_GRALLOC_HANDLE_HAS_CUSTOM_CONTENT_MD_RESERVED_SIZE ?= false
+ TARGET_GRALLOC_HANDLE_HAS_RESERVED_SIZE ?= false
+ TARGET_INIT_VENDOR_LIB ?= vendor_init
+ TARGET_INPUTDISPATCHER_SKIP_EVENT_KEY ?= 0
+-- 
+2.43.0
+

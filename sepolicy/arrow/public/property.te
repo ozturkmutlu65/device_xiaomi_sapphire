@@ -1,0 +1,2 @@
+# Used by sepolicy_vndr, ArrowOS does not define it
+system_restricted_prop(xtra_control_prop)

@@ -19,8 +19,9 @@ find . -name "*.patch" | sort | while read -r patch; do
     project="${patch%/*}"
     file="${MY_DIR}/patches/${patch}"
     if [ ! -d "${ANDROID_ROOT}/${project}" ]; then
-        echo "!! ${project} is missing, run repo sync first"
-        exit 1
+        # vendor/lineage and vendor/arrow never exist together
+        echo "-- ${project}: not in this tree, skipped"
+        continue
     fi
     cd "${ANDROID_ROOT}/${project}"
     if git apply --reverse --check "${file}" 2> /dev/null; then
