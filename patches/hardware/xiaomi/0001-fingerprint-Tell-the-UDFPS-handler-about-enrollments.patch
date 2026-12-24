@@ -1,0 +1,64 @@
+From 3f9cedfa651bfbdbfaeca190106338b2de57ab5c Mon Sep 17 00:00:00 2001
+From: Mutlu <ozturkmutlu65@gmail.com>
+Date: Thu, 24 Dec 2026 10:00:34 +0300
+Subject: [PATCH] fingerprint: Tell the UDFPS handler about enrollments
+
+A handler that turns the FOD touch mode off once a finger was read has to keep it
+on while enrolling.
+---
+ .../fingerprint/BiometricsFingerprint.cpp           | 13 +++++++++++++
+ hidl/biometrics/fingerprint/include/UdfpsHandler.h  |  4 ++++
+ 2 files changed, 17 insertions(+)
+
+diff --git a/hidl/biometrics/fingerprint/BiometricsFingerprint.cpp b/hidl/biometrics/fingerprint/BiometricsFingerprint.cpp
+index 9303e08..373a959 100644
+--- a/hidl/biometrics/fingerprint/BiometricsFingerprint.cpp
++++ b/hidl/biometrics/fingerprint/BiometricsFingerprint.cpp
+@@ -209,16 +209,29 @@ Return<uint64_t> BiometricsFingerprint::setNotify(
+ }
+ 
+ Return<uint64_t> BiometricsFingerprint::preEnroll() {
++    if (mUdfpsHandler) {
++        mUdfpsHandler->preEnroll();
++    }
++
+     return mDevice->pre_enroll(mDevice);
+ }
+ 
+ Return<RequestStatus> BiometricsFingerprint::enroll(const hidl_array<uint8_t, 69>& hat,
+                                                     uint32_t gid, uint32_t timeoutSec) {
+     const hw_auth_token_t* authToken = reinterpret_cast<const hw_auth_token_t*>(hat.data());
++
++    if (mUdfpsHandler) {
++        mUdfpsHandler->enroll();
++    }
++
+     return ErrorFilter(mDevice->enroll(mDevice, authToken, gid, timeoutSec));
+ }
+ 
+ Return<RequestStatus> BiometricsFingerprint::postEnroll() {
++    if (mUdfpsHandler) {
++        mUdfpsHandler->postEnroll();
++    }
++
+     return ErrorFilter(mDevice->post_enroll(mDevice));
+ }
+ 
+diff --git a/hidl/biometrics/fingerprint/include/UdfpsHandler.h b/hidl/biometrics/fingerprint/include/UdfpsHandler.h
+index 9ae531c..d41a160 100644
+--- a/hidl/biometrics/fingerprint/include/UdfpsHandler.h
++++ b/hidl/biometrics/fingerprint/include/UdfpsHandler.h
+@@ -19,6 +19,10 @@ class UdfpsHandler {
+ 
+     virtual void onAcquired(int32_t result, int32_t vendorCode) = 0;
+     virtual void cancel() = 0;
++
++    virtual void preEnroll() {}
++    virtual void enroll() {}
++    virtual void postEnroll() {}
+ };
+ 
+ struct UdfpsHandlerFactory {
+-- 
+2.43.0
+
