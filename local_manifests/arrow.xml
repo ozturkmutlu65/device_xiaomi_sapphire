@@ -44,5 +44,6 @@
     <!-- Not part of the ArrowOS manifest -->
     <project path="hardware/qcom-caf/thermal" name="android_hardware_qcom_thermal" remote="lineage" revision="lineage-20.0" clone-depth="1" />
     <project path="hardware/xiaomi" name="android_hardware_xiaomi" remote="ArrowOS-Devices" revision="arrow-13.1" clone-depth="1" />
+    <project path="vendor/qcom/opensource/core-utils-vendor" name="android_vendor_qcom_opensource_core-utils-vendor" remote="lineage" revision="lineage-20.0" clone-depth="1" />
     <project path="vendor/qcom/opensource/display" name="android_vendor_qcom_opensource_display" remote="lineage" revision="lineage-20.0" clone-depth="1" />
 </manifest>
