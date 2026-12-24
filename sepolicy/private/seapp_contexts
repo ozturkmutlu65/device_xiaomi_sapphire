@@ -1,0 +1,2 @@
+# Wave FM radio: same domain as FM2, so it may use the FM HAL
+user=_app seinfo=platform name=com.android.wave domain=vendor_fm_app type=app_data_file levelFrom=all

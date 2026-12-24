@@ -233,6 +233,7 @@ PRODUCT_COPY_FILES += \
 # FM
 PRODUCT_PACKAGES += \
     FM2 \
+    Wave \
     qcom.fmradio
 
 # Gatekeeper
@@ -356,6 +357,10 @@ PRODUCT_PACKAGES += \
     libcodec2_vndk.vendor \
     libsfplugin_ccodec_utils.vendor \
     libplatformconfig
+
+# Music
+PRODUCT_PACKAGES += \
+    Rhythm
 
 # Media stagefright
 PRODUCT_PACKAGES += \

@@ -1,0 +1,13 @@
+// Rhythm, the music app: https://github.com/ozturkmutlu65/Ritim-Music (release v1.0-2).
+// Prebuilt, Android 13's Compose and Kotlin are too old to build it from source.
+android_app_import {
+    name: "Rhythm",
+    apk: "Rhythm.apk",
+    default_dev_cert: true,
+    product_specific: true,
+    optional_uses_libs: [
+        "androidx.window.extensions",
+        "androidx.window.sidecar",
+    ],
+    overrides: ["Music"],
+}

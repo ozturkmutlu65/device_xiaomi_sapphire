@@ -1,0 +1,28 @@
+// Wave, the FM radio app: https://github.com/ozturkmutlu65/Wave (release v1.0-2).
+// Prebuilt, Android 13's Compose and Kotlin are too old to build it from source.
+android_app_import {
+    name: "Wave",
+    apk: "Wave.apk",
+    // Same certificate and SELinux domain as FM2, to reach the FM HAL
+    certificate: "platform",
+    privileged: true,
+    system_ext_specific: true,
+    uses_libs: ["qcom.fmradio"],
+    optional_uses_libs: [
+        "androidx.window.extensions",
+        "androidx.window.sidecar",
+    ],
+    required: [
+        "libqcomfm_jni",
+        "privapp-permissions-com.android.wave.xml",
+        "qcom.fmradio",
+        "qcom.fmradio.xml",
+    ],
+}
+
+prebuilt_etc {
+    name: "privapp-permissions-com.android.wave.xml",
+    src: "privapp-permissions-com.android.wave.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}
