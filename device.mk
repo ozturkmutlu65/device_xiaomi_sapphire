@@ -218,6 +218,10 @@ PRODUCT_PACKAGES += \
     android.hardware.fastboot@1.1-impl-mock \
     fastbootd
 
+# FastCharge
+PRODUCT_PACKAGES += \
+    FastCharge
+
 # Fingerprint (UDFPS, libudfpshandler is built from udfps/)
 PRODUCT_PACKAGES += \
     android.hardware.biometrics.common-V2-ndk.vendor \

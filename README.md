@@ -52,8 +52,9 @@ mka bacon
 
 ## Apps
 
-`apps/` holds [Wave](https://github.com/ozturkmutlu65/Wave) (FM radio) and
-[Rhythm](https://github.com/ozturkmutlu65/Ritim-Music) (music, in place of AOSP Music) as
+`apps/` holds [Wave](https://github.com/ozturkmutlu65/Wave) (FM radio),
+[Rhythm](https://github.com/ozturkmutlu65/Ritim-Music) (music, in place of AOSP Music) and
+[FastCharge](https://github.com/ozturkmutlu65/packages_apps_FastCharge/tree/lineage-20) as
 prebuilt APKs from their releases: Android 13's Compose and Kotlin are too old to build them
 from source. The ROM build signs them. To update one, replace the APK.
 
