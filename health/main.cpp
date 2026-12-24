@@ -28,27 +28,20 @@ class ChargerCallbackImpl : public ChargerCallback {
 #endif
 
 namespace aidl::android::hardware::health {
-static constexpr int kChargeCounterMultiplier = 1000; // mAh to uAh
-static constexpr int kChargeTimeToFullMultiplier = 60; // mins to secs
+// The kernel reports the charge counter in uAh and the time to full in seconds already,
+// only the "not known" value of the latter needs a translation.
+static constexpr int kChargeTimeToFullUnknown = 65535;
 class HealthImpl : public Health {
  public:
   using Health::Health;
   virtual ~HealthImpl() {}
-  ndk::ScopedAStatus getChargeCounterUah(int32_t* out) override;
  protected:
   void UpdateHealthInfo(HealthInfo* health_info) override;
 };
 void HealthImpl::UpdateHealthInfo(HealthInfo* health_info) {
-  if (health_info->batteryChargeTimeToFullNowSeconds == 65535) {
+  if (health_info->batteryChargeTimeToFullNowSeconds == kChargeTimeToFullUnknown) {
     health_info->batteryChargeTimeToFullNowSeconds = -1;
-  } else {
-    health_info->batteryChargeTimeToFullNowSeconds *= kChargeTimeToFullMultiplier;
   }
-  health_info->batteryChargeCounterUah *= kChargeCounterMultiplier;
-}
-ndk::ScopedAStatus HealthImpl::getChargeCounterUah(int32_t* out) {
-  *out *= kChargeCounterMultiplier;
-  return ndk::ScopedAStatus::ok();
 }
 }  // namespace aidl::android::hardware::health
 
