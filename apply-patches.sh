@@ -19,7 +19,7 @@ find . -name "*.patch" | sort | while read -r patch; do
     project="${patch%/*}"
     file="${MY_DIR}/patches/${patch}"
     if [ ! -d "${ANDROID_ROOT}/${project}" ]; then
-        # vendor/lineage and vendor/arrow never exist together
+        # only one of vendor/{arrow,bootleggers,lineage} exists
         echo "-- ${project}: not in this tree, skipped"
         continue
     fi

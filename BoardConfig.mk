@@ -88,8 +88,8 @@ TARGET_RECOVERY_DEVICE_MODULES := init_sapphire
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_KERNEL_PAGESIZE := 4096
-# releasetools of ArrowOS always writes gzip ramdisks
-ifeq ($(wildcard vendor/arrow),)
+# releasetools of ArrowOS always writes gzip ramdisks, they boot fine: stay with them
+ifneq ($(wildcard vendor/lineage),)
 BOARD_RAMDISK_USE_LZ4 := true
 endif
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
@@ -165,7 +165,7 @@ BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := ext4
 
 BOARD_PRODUCTIMAGE_EXTFS_INODE_COUNT := -1
-ifeq ($(ARROW_GAPPS),true)
+ifneq ($(filter true,$(ARROW_GAPPS) $(WITH_GAPPS)),)
 BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 104857600
 else
 BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 1610612736
@@ -215,13 +215,14 @@ VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 
 # Sepolicy
 include device/qcom/sepolicy_vndr/SEPolicy.mk
-ifneq ($(wildcard device/arrow/sepolicy/qcom/sepolicy.mk),)
-include device/arrow/sepolicy/qcom/sepolicy.mk
-SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/arrow/public
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/arrow/private
-endif
 ifneq ($(wildcard device/lineage/sepolicy),)
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/lineage
+else
+# device/qcom/sepolicy_vndr only includes the qcom rules of LineageOS by itself
+-include device/arrow/sepolicy/qcom/sepolicy.mk
+-include device/bootleg/sepolicy/qcom/sepolicy.mk
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/non-lineage/public
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/non-lineage/private
 endif
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor

@@ -1,4 +1,4 @@
-# Redmi Note 13 4G (sapphire / sapphiren) - Android 13 (ArrowOS 13.1, LineageOS 20)
+# Redmi Note 13 4G (sapphire / sapphiren) - Android 13 (ArrowOS 13.1, Bootleggers 7.1, LineageOS 20)
 
 | | |
 | --- | --- |
@@ -8,9 +8,10 @@
 
 ## Status
 
-ArrowOS 13.1 builds and boots, tested on sapphiren with HyperOS 2 firmware. LineageOS 20 is not built yet.
+ArrowOS 13.1 builds and boots, tested on sapphiren with HyperOS 2 firmware. Bootleggers 7.1
+and LineageOS 20 are not built yet.
 
-Left out for now: Wi-Fi Display, Dolby, tethering offload (IPACM), screen-off UDFPS,
+Left out for now: Dolby, tethering offload (IPACM), screen-off UDFPS,
 MIUI camera.
 
 ## Build ArrowOS 13.1
@@ -32,6 +33,24 @@ device/xiaomi/sapphire/check-vendor.sh   # lists what is missing from vendor and
 ```
 
 ArrowOS has no Lineage Health, so charging control is only in the LineageOS build.
+
+## Build Bootleggers 7.1
+
+```bash
+mkdir -p ~/bootleg && cd ~/bootleg
+repo init -u https://github.com/BootleggersROM/manifest.git -b tirimbino --git-lfs --depth=1
+git clone -b lineage-20 https://github.com/ozturkmutlu65/local_manifests_sapphire .repo/local_manifests
+repo sync -c -j8 --force-sync --no-clone-bundle --no-tags
+
+device/xiaomi/sapphire/apply-patches.sh   # again after every repo sync
+
+source build/envsetup.sh
+lunch bootleg_sapphire-userdebug          # export WITH_GAPPS=true first for GApps
+m bacon
+```
+
+Use the BootleggersROM manifest: the Bootleggers-BrokenLab one lost its `frameworks/base`.
+The same manifest is in `local_manifests/bootleg.xml`.
 
 ## Build LineageOS 20
 
