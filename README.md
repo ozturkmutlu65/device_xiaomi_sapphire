@@ -8,8 +8,7 @@
 
 ## Status
 
-Checked against the ArrowOS-T arrow-13.1 and lineage-20 sources: SELinux policy, VINTF, blob dependencies,
-overlays. **Not built or booted yet.**
+ArrowOS 13.1 builds and boots, tested on sapphiren with HyperOS 2 firmware. LineageOS 20 is not built yet.
 
 Left out for now: Wi-Fi Display, Dolby, tethering offload (IPACM), screen-off UDFPS,
 MIUI camera.
@@ -29,7 +28,7 @@ device/xiaomi/sapphire/apply-patches.sh   # again after every repo sync
 source build/envsetup.sh
 lunch arrow_sapphire-userdebug            # export ARROW_GAPPS=true first for GApps
 m bacon
-device/xiaomi/sapphire/check-vendor.sh   # lists libraries missing from vendor and odm
+device/xiaomi/sapphire/check-vendor.sh   # lists what is missing from vendor and odm
 ```
 
 ArrowOS has no Lineage Health, so charging control is only in the LineageOS build.
