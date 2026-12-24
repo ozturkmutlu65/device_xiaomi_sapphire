@@ -29,6 +29,7 @@ device/xiaomi/sapphire/apply-patches.sh   # again after every repo sync
 source build/envsetup.sh
 lunch arrow_sapphire-userdebug            # export ARROW_GAPPS=true first for GApps
 m bacon
+device/xiaomi/sapphire/check-vendor.sh   # lists libraries missing from vendor and odm
 ```
 
 ArrowOS has no Lineage Health, so charging control is only in the LineageOS build.
