@@ -275,6 +275,10 @@ ODM_MANIFEST_SKUS += n7n n7n_ss
 ODM_MANIFEST_N7N_FILES := $(DEVICE_PATH)/configs/vintf/manifest_nfc.xml
 ODM_MANIFEST_N7N_SS_FILES := $(DEVICE_PATH)/configs/vintf/manifest_nfc.xml
 
+# VNDK
+# The vendor variants are always installed, core and vendor may differ.
+SKIP_VNDK_VARIANTS_CHECK := true
+
 # WiFi
 BOARD_WLAN_DEVICE := qcwcn
 BOARD_HOSTAPD_DRIVER := NL80211
