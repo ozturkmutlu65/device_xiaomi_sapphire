@@ -1,0 +1,2 @@
+# memfd files keep the tmpfs label
+allow dex2oat tmpfs:file { read write open getattr map };

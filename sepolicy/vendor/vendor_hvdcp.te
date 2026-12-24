@@ -1,1 +1,2 @@
 r_dir_file(vendor_hvdcp, sysfs)
+r_dir_file(vendor_hvdcp, sysfs_batteryinfo)
