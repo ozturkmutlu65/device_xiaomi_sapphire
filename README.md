@@ -71,13 +71,13 @@ repo sync -c -j8 --force-sync --no-clone-bundle --no-tags
 device/xiaomi/sapphire/apply-patches.sh   # again after every repo sync
 
 source build/envsetup.sh
-lunch lineage_sapphire-userdebug
+lunch lineage_sapphire-userdebug          # export WITH_GAPPS=false first to leave GApps out
 m bacon
 device/xiaomi/sapphire/check-vendor.sh   # lists what is missing from vendor and odm
 ```
 
-It has no GApps, flash them after the ROM. crDroid 13.0 stopped at the September 2024
-security patch.
+GApps are a small set of MindTheGapps. crDroid 13.0 stopped at the September 2024 security
+patch.
 
 ## Build LineageOS 20
 
