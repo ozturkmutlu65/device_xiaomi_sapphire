@@ -631,3 +631,6 @@ PRODUCT_COPY_FILES += \
 
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/xiaomi/sapphire/sapphire-vendor.mk)
+
+# MiuiCamera, optional
+$(call inherit-product-if-exists, device/xiaomi/miuicamera-sapphire/device.mk)

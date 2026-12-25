@@ -13,6 +13,10 @@
     <project path="device/xiaomi/sapphire-kernel" name="device_xiaomi_sapphire-kernel" remote="sapphire" revision="lineage-20" clone-depth="1" />
     <project path="vendor/xiaomi/sapphire" name="vendor_xiaomi_sapphire" remote="sapphire" revision="lineage-20" clone-depth="1" />
 
+    <!-- MiuiCamera, needs git-lfs -->
+    <project path="device/xiaomi/miuicamera-sapphire" name="device_xiaomi_miuicamera-sapphire" remote="sapphire" revision="lineage-20" clone-depth="1" />
+    <project path="vendor/xiaomi/miuicamera-sapphire" name="vendor_xiaomi_miuicamera-sapphire" remote="sapphire" revision="lineage-20" clone-depth="1" />
+
     <!-- HALs for bengal 5.15 -->
     <project path="hardware/qcom-caf/sm6225/audio/agm" name="vendor_qcom_opensource_agm" remote="sm6225" revision="lineage-20.0-caf-sm6225" clone-depth="1" />
     <project path="hardware/qcom-caf/sm6225/audio/pal" name="vendor_qcom_opensource_arpal" remote="sm6225" revision="lineage-20.0-caf-sm6225" clone-depth="1" />
