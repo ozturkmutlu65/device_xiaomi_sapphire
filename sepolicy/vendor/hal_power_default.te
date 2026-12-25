@@ -13,3 +13,6 @@ allow hal_power_default {
   file
   lnk_file
 } rw_file_perms;
+
+# Touch game mode
+allow hal_power_default touchfeature_device:chr_file rw_file_perms;
