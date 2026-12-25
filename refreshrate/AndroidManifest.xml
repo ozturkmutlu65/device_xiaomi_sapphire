@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Mutlu
+     SPDX-License-Identifier: Apache-2.0
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.android.refreshrate"
+    android:sharedUserId="android.uid.system">
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/refresh_rate_title">
+
+        <activity
+            android:name=".RefreshRateActivity"
+            android:label="@string/refresh_rate_title"
+            android:theme="@style/Theme.SubSettingsBase"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.android.settings.action.IA_SETTINGS" />
+            </intent-filter>
+            <meta-data android:name="com.android.settings.category"
+                       android:value="com.android.settings.category.ia.display" />
+            <meta-data android:name="com.android.settings.summary_uri"
+                       android:value="content://com.android.refreshrate.summary/refresh_rate" />
+        </activity>
+
+        <!-- Not exported, Settings has the same uid -->
+        <provider
+            android:name=".SummaryProvider"
+            android:authorities="com.android.refreshrate.summary"
+            android:exported="false" />
+
+    </application>
+</manifest>

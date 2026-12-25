@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Mutlu
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="refresh_rate_title">Refresh rate</string>
+    <string name="refresh_rate_hz">%1$d Hz</string>
+    <string name="refresh_rate_60_summary">Uses the least battery</string>
+    <string name="refresh_rate_90_summary">Up to 90 Hz, lower when the screen is still</string>
+    <string name="refresh_rate_120_summary">Up to 120 Hz, lower when the screen is still</string>
+    <string name="refresh_rate_extreme">Extreme refresh rate</string>
+    <string name="refresh_rate_extreme_summary">Always 120 Hz, uses the most battery</string>
+    <string name="refresh_rate_note">Battery Saver limits the screen to 60 Hz in every mode.</string>
+</resources>

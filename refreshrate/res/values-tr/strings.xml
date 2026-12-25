@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 Mutlu
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="refresh_rate_title">Yenileme hızı</string>
+    <string name="refresh_rate_60_summary">En az pil harcar</string>
+    <string name="refresh_rate_90_summary">En çok 90 Hz, ekran hareketsizken düşer</string>
+    <string name="refresh_rate_120_summary">En çok 120 Hz, ekran hareketsizken düşer</string>
+    <string name="refresh_rate_extreme">Extreme yenileme hızı</string>
+    <string name="refresh_rate_extreme_summary">Hep 120 Hz, en çok pil harcar</string>
+    <string name="refresh_rate_note">Pil Tasarrufu açıkken ekran her modda 60 Hz ile sınırlanır.</string>
+</resources>

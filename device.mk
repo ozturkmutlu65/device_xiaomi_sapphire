@@ -222,6 +222,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     XiaomiDolby
 
+# Refresh rate selector
+PRODUCT_PACKAGES += \
+    RefreshRate
+
 # FastCharge
 PRODUCT_PACKAGES += \
     FastCharge
