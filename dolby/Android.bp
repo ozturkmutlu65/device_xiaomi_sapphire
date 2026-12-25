@@ -19,7 +19,10 @@ android_app {
         enabled: false,
     },
 
-    overrides: ["MusicFX"],
+    overrides: [
+        "AudioFX",
+        "MusicFX",
+    ],
     static_libs: [
         "SettingsLib",
         "androidx.preference_preference",

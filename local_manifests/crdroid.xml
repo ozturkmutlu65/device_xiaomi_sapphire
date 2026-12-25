@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- crDroid 13.0 (crdroidandroid, 13.0). Copy to .repo/local_manifests/sapphire.xml -->
+<manifest>
+    <remote name="sapphire" fetch="https://github.com/ozturkmutlu65" />
+    <remote name="sm6225" fetch="https://github.com/Xiaomi-SD685-Devs" />
+
+    <!-- Device -->
+    <project path="device/xiaomi/sapphire" name="device_xiaomi_sapphire" remote="sapphire" revision="lineage-20" clone-depth="1">
+        <linkfile src="os_pickup/os_pickup_audio-ar.mk" dest="hardware/qcom-caf/sm6225/audio/Android.mk" />
+        <linkfile src="os_pickup/os_pickup_qssi.bp" dest="hardware/qcom-caf/sm6225/Android.bp" />
+        <linkfile src="os_pickup/os_pickup.mk" dest="hardware/qcom-caf/sm6225/Android.mk" />
+    </project>
+    <project path="device/xiaomi/sapphire-kernel" name="device_xiaomi_sapphire-kernel" remote="sapphire" revision="lineage-20" clone-depth="1" />
+    <project path="vendor/xiaomi/sapphire" name="vendor_xiaomi_sapphire" remote="sapphire" revision="lineage-20" clone-depth="1" />
+
+    <!-- MiuiCamera, needs git-lfs -->
+    <project path="device/xiaomi/miuicamera-sapphire" name="device_xiaomi_miuicamera-sapphire" remote="sapphire" revision="lineage-20" clone-depth="1" />
+    <project path="vendor/xiaomi/miuicamera-sapphire" name="vendor_xiaomi_miuicamera-sapphire" remote="sapphire" revision="lineage-20" clone-depth="1" />
+
+    <!-- HALs for bengal 5.15 -->
+    <project path="hardware/qcom-caf/sm6225/audio/agm" name="vendor_qcom_opensource_agm" remote="sm6225" revision="lineage-20.0-caf-sm6225" clone-depth="1" />
+    <project path="hardware/qcom-caf/sm6225/audio/pal" name="vendor_qcom_opensource_arpal" remote="sm6225" revision="lineage-20.0-caf-sm6225" clone-depth="1" />
+    <project path="hardware/qcom-caf/sm6225/audio/primary-hal" name="hardware_qcom_audio" remote="sm6225" revision="lineage-20.0-caf-sm6225" clone-depth="1" />
+    <project path="hardware/qcom-caf/sm6225/display" name="hardware_qcom_display" remote="sm6225" revision="lineage-20.0-caf-sm6225" clone-depth="1" />
+    <project path="hardware/qcom-caf/sm6225/media" name="hardware_qcom_media" remote="sm6225" revision="lineage-20.0-caf-sm6225" clone-depth="1" />
+
+    <!-- lineage-20.0 kept getting patches that need a newer frameworks/base than crDroid 13.0
+         has, stay with the versions of its last release (September 2024) -->
+    <remove-project name="LineageOS/android_packages_providers_ContactsProvider" />
+    <remove-project name="LineageOS/android_packages_services_Mms" />
+    <remove-project name="LineageOS/android_packages_services_Telephony" />
+    <project path="packages/providers/ContactsProvider" name="LineageOS/android_packages_providers_ContactsProvider" remote="github" revision="41edc60825cbe5f95e1f7d5646481a19b0fafbd9" clone-depth="1" />
+    <project path="packages/services/Mms" name="LineageOS/android_packages_services_Mms" remote="github" revision="c1db4f516a3d6ab623f698c9e51cd542a6fa669e" clone-depth="1" />
+    <project path="packages/services/Telephony" name="LineageOS/android_packages_services_Telephony" remote="github" revision="544ea2dd2707dd10ab6f15b5e0f98a579a7d32ab" clone-depth="1" />
+
+    <!-- Common -->
+    <project path="hardware/xiaomi" name="LineageOS/android_hardware_xiaomi" remote="github" revision="lineage-20" />
+</manifest>

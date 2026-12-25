@@ -1,4 +1,4 @@
-# Redmi Note 13 4G (sapphire / sapphiren) - Android 13 (ArrowOS 13.1, Bootleggers 7.1, LineageOS 20)
+# Redmi Note 13 4G (sapphire / sapphiren) - Android 13 (ArrowOS 13.1, Bootleggers 7.1, crDroid 9, LineageOS 20)
 
 | | |
 | --- | --- |
@@ -8,8 +8,8 @@
 
 ## Status
 
-ArrowOS 13.1 builds and boots, tested on sapphiren with HyperOS 2 firmware. Bootleggers 7.1
-and LineageOS 20 are not built yet.
+ArrowOS 13.1 builds and boots, tested on sapphiren with HyperOS 2 firmware. Bootleggers 7.1,
+crDroid 9.20 and LineageOS 20 are not built yet.
 
 Left out for now: Dolby's AC-3/E-AC-3/AC-4 decoders, tethering offload (IPACM).
 
@@ -38,7 +38,7 @@ m bacon
 device/xiaomi/sapphire/check-vendor.sh   # lists what is missing from vendor and odm
 ```
 
-ArrowOS has no Lineage Health, so charging control is only in the LineageOS build.
+ArrowOS has no Lineage Health, so charging control is only in the crDroid and LineageOS builds.
 
 ## Build Bootleggers 7.1
 
@@ -57,6 +57,27 @@ m bacon
 
 Use the BootleggersROM manifest: the Bootleggers-BrokenLab one lost its `frameworks/base`.
 The same manifest is in `local_manifests/bootleg.xml`.
+
+## Build crDroid 9.20 (Android 13)
+
+```bash
+mkdir -p ~/crdroid && cd ~/crdroid
+repo init -u https://github.com/crdroidandroid/android.git -b 13.0 --git-lfs --depth=1
+mkdir -p .repo/local_manifests
+curl -o .repo/local_manifests/sapphire.xml \
+    https://raw.githubusercontent.com/ozturkmutlu65/device_xiaomi_sapphire/lineage-20/local_manifests/crdroid.xml
+repo sync -c -j8 --force-sync --no-clone-bundle --no-tags
+
+device/xiaomi/sapphire/apply-patches.sh   # again after every repo sync
+
+source build/envsetup.sh
+lunch lineage_sapphire-userdebug
+m bacon
+device/xiaomi/sapphire/check-vendor.sh   # lists what is missing from vendor and odm
+```
+
+It has no GApps, flash them after the ROM. crDroid 13.0 stopped at the September 2024
+security patch.
 
 ## Build LineageOS 20
 
