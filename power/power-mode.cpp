@@ -31,6 +31,11 @@
 #define TOUCH_DEV_PATH "/dev/xiaomi-touch"
 #define TOUCH_MAGIC 'T'
 
+/* Ids from thermal-map.conf */
+#define THERMAL_PROFILE_PATH "/sys/class/thermal/thermal_message/sconfig"
+#define THERMAL_PROFILE_NORMAL "0"
+#define THERMAL_PROFILE_GAME "20"
+
 namespace {
 int open_ts_input() {
     int fd = -1;
@@ -102,6 +107,11 @@ void on_game_mode_changed(bool enabled) {
     const int generation = ++game_generation;
 
     set_touch_game_mode(enabled);
+
+    if (!android::base::WriteStringToFile(enabled ? THERMAL_PROFILE_GAME : THERMAL_PROFILE_NORMAL,
+                                          THERMAL_PROFILE_PATH)) {
+        PLOG(WARNING) << "Failed to write " << THERMAL_PROFILE_PATH;
+    }
 
     // When the screen turns on into a game, the controller may still be resuming. Apply it again.
     if (enabled) {

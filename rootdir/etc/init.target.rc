@@ -336,8 +336,9 @@ on property:persist.sys.cota.carrier=OR
 on property:persist.ro.ril.oem.btmac=*
   setprop ro.ril.oem.btmac ${persist.ro.ril.oem.btmac}
   
+# Everyday thermal profile, the power HAL switches to the gaming one (20) in games
 on property:sys.boot_completed=1
-    write /sys/devices/virtual/thermal/thermal_message/sconfig 20
+    write /sys/devices/virtual/thermal/thermal_message/sconfig 0
 
 # Sync attribute volume between system and vendor
 on property:sys.volume.stream.music.device.speaker=*

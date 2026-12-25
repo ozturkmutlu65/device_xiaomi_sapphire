@@ -16,3 +16,7 @@ allow hal_power_default {
 
 # Touch game mode
 allow hal_power_default touchfeature_device:chr_file rw_file_perms;
+
+# Thermal profile
+allow hal_power_default sysfs_thermal:dir search;
+allow hal_power_default sysfs_thermal:file rw_file_perms;
