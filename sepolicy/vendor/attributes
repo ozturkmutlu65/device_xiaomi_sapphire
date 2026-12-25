@@ -3,5 +3,11 @@ attribute hal_mlipay;
 attribute hal_mlipay_client;
 attribute hal_mlipay_server;
 
-# Dolby
-hal_attribute(dms)
+# Dolby. Not hal_attribute(), rules in this file come before the ones in system/sepolicy and
+# shift the numbers of the attributes that the vendor policy has in common with it
+attribute hal_dms;
+expandattribute hal_dms true;
+attribute hal_dms_client;
+expandattribute hal_dms_client true;
+attribute hal_dms_server;
+expandattribute hal_dms_server false;
