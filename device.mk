@@ -218,6 +218,10 @@ PRODUCT_PACKAGES += \
     android.hardware.fastboot@1.1-impl-mock \
     fastbootd
 
+# Dolby Atmos
+PRODUCT_PACKAGES += \
+    XiaomiDolby
+
 # FastCharge
 PRODUCT_PACKAGES += \
     FastCharge

@@ -1267,6 +1267,18 @@ vendor/lib64/vendor.qti.hardware.alarm@1.0.so
 # ANT
 vendor/lib64/hw/com.dsi.ant@1.0-impl.so
 
+# Audio Dolby
+vendor/bin/hw/vendor.dolby.hardware.dms@2.0-service
+vendor/etc/dolby/dax-default.xml
+vendor/etc/init/vendor.dolby.hardware.dms@2.0-service.rc
+vendor/lib64/libdapparamstorage.so
+vendor/lib64/libdlbdsservice.so
+vendor/lib64/libdlbpreg.so
+vendor/lib64/soundfx/libdlbvol.so
+vendor/lib64/soundfx/libhwdap.so
+vendor/lib64/vendor.dolby.hardware.dms@2.0-impl.so
+vendor/lib64/vendor.dolby.hardware.dms@2.0.so
+
 # Audio SoundFX
 vendor/lib/soundfx/libasphere.so
 vendor/lib/soundfx/libshoebox.so

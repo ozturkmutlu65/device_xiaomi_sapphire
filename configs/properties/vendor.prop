@@ -293,3 +293,10 @@ ro.hardware.wlan.chip=wcn3988
 ro.hardware.wlan.dbs=0
 ro.hardware.wlan.mimo=0
 ro.hardware.wlan.vendor=qcom
+
+# Dolby
+ro.vendor.audio.dolby.dax.support=true
+ro.vendor.audio.dolby.dax.version=DAX3_3.8.5.20_r1
+ro.vendor.audio.dolby.eq.half=true
+ro.vendor.audio.dolby.surround.enable=false
+ro.vendor.dolby.dax.version=DAX3_3.8.5.20_r1

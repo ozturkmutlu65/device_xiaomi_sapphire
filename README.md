@@ -11,7 +11,7 @@
 ArrowOS 13.1 builds and boots, tested on sapphiren with HyperOS 2 firmware. Bootleggers 7.1
 and LineageOS 20 are not built yet.
 
-Left out for now: Dolby, tethering offload (IPACM), MIUI camera.
+Left out for now: Dolby's AC-3/E-AC-3/AC-4 decoders, tethering offload (IPACM), MIUI camera.
 
 Screen-off fingerprint is reported by `sensors/` and is off by default. On ArrowOS the switch is
 in the screen lock settings.

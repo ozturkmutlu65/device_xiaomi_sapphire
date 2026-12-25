@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dolby_enable">Dolby Atmos’u kullan</string>
+    <string name="dolby_profile_title">Profil seç</string>
+    <string name="dolby_preset">Ekolayzır</string>
+    <string name="dolby_off">Kapalı</string>
+    <string name="dolby_on">Açık</string>
+    <string name="dolby_low">Düşük</string>
+    <string name="dolby_medium">Orta</string>
+    <string name="dolby_high">Yüksek</string>
+    <string name="dolby_max">En yüksek</string>
+    <string name="dolby_unknown">Özel</string>
+    <string name="dolby_on_with_profile">Açık (%1$s)</string>
+    <string name="dolby_category_settings">Ayarlar</string>
+    <string name="dolby_bass_enhancer">Bas güçlendirici</string>
+    <string name="dolby_dialogue_enhancer">Konuşma güçlendirici</string>
+    <string name="dolby_spk_virtualizer">Hoparlörde surround</string>
+    <string name="dolby_hp_virtualizer">Kulaklıkta surround</string>
+    <string name="dolby_stereo_widening">Stereo genişletme</string>
+    <string name="dolby_volume_leveler">Ses dengeleyici</string>
+    <string name="dolby_connect_headphones">Kulaklık bağla</string>
+    <string name="dolby_unavailable">Dolby kullanılamıyor</string>
+    <string name="dolby_reset_profile">Varsayılana sıfırla</string>
+    <string name="dolby_reset_profile_toast">%1$s profili sıfırlandı</string>
+    <string name="dolby_profile_dynamic">Dinamik</string>
+    <string name="dolby_profile_video">Film/Video</string>
+    <string name="dolby_profile_music">Müzik</string>
+    <string name="dolby_profile_voice">Ses</string>
+    <string name="dolby_preset_default">Düz (kapalı)</string>
+    <string name="dolby_preset_classical">Klasik</string>
+    <string name="dolby_preset_electronic">Elektronik</string>
+    <string name="dolby_ieq">Akıllı ekolayzır</string>
+    <string name="dolby_balanced">Dengeli</string>
+    <string name="dolby_warm">Sıcak</string>
+    <string name="dolby_detailed">Ayrıntılı</string>
+</resources>

@@ -20,3 +20,6 @@ vendor.xiaomi.hardware.mtdservice::IMTService       u:object_r:hal_mtdservice_hw
 
 # Touchfeature
 vendor.xiaomi.hw.touchfeature::ITouchFeature        u:object_r:hal_touchfeature_xiaomi_hwservice:s0
+
+# Dolby
+vendor.dolby.hardware.dms::IDms                                         u:object_r:hal_dms_hwservice:s0

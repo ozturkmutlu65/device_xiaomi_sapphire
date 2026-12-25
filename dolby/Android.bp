@@ -1,0 +1,27 @@
+//
+// Copyright (C) 2017-2021 The LineageOS Project
+//           (C) 2023-24 Paranoid Android
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+// Based on hardware/xiaomi/dolby of Paranoid Android (uvite), without its Compose equalizer
+android_app {
+    name: "XiaomiDolby",
+
+    srcs: ["src/**/*.kt"],
+    resource_dirs: ["res"],
+    certificate: "platform",
+    platform_apis: true,
+    system_ext_specific: true,
+    privileged: true,
+    optimize: {
+        enabled: false,
+    },
+
+    overrides: ["MusicFX"],
+    static_libs: [
+        "SettingsLib",
+        "androidx.preference_preference",
+    ],
+}
