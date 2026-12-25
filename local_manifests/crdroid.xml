@@ -33,6 +33,14 @@
     <project path="packages/services/Mms" name="LineageOS/android_packages_services_Mms" remote="github" revision="c1db4f516a3d6ab623f698c9e51cd542a6fa669e" clone-depth="1" />
     <project path="packages/services/Telephony" name="LineageOS/android_packages_services_Telephony" remote="github" revision="544ea2dd2707dd10ab6f15b5e0f98a579a7d32ab" clone-depth="1" />
 
+    <!-- Android.mk was renamed to os_pickup.mk there -->
+    <remove-project name="LineageOS/android_external_chromium-webview_patches" />
+    <project path="external/chromium-webview/patches" name="LineageOS/android_external_chromium-webview_patches" remote="github" revision="main" clone-depth="1">
+        <linkfile src="os_pickup.mk" dest="external/chromium-webview/Android.mk" />
+        <linkfile src="CleanSpec.mk" dest="external/chromium-webview/CleanSpec.mk" />
+        <linkfile src="README" dest="external/chromium-webview/README" />
+    </project>
+
     <!-- MindTheGapps for Android 13 (tau), the same files as in its 13.0.0-arm64 release -->
     <project path="vendor/gapps" name="Hanwencc/vendor_gapps" remote="github" revision="e8c101ba0e90b705ec1428da8359401d9d8c7c18" clone-depth="1" />
 
