@@ -9,6 +9,10 @@ LOCAL_PATH := $(call my-dir)
 ifneq ($(filter sapphire,$(TARGET_DEVICE)),)
 include $(call all-makefiles-under,$(LOCAL_PATH))
 
+# The audio effects depend on the headers directory of a kernel built from
+# source, there is none with the prebuilt kernel.
+$(shell mkdir -p $(TARGET_OUT_INTERMEDIATES)/KERNEL_OBJ/usr)
+
 # A/B builds require us to create the mount points at compile time.
 # Just creating it for all cases since it does not hurt.
 FIRMWARE_MOUNT_POINT := $(TARGET_OUT_VENDOR)/firmware_mnt
