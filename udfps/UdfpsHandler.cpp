@@ -15,6 +15,7 @@
 #include <sys/ioctl.h>
 #include <unistd.h>
 
+#include <atomic>
 #include <bitset>
 #include <fstream>
 #include <thread>
@@ -120,16 +121,19 @@ class XiaomiSm6225UdfpsHander : public UdfpsHandler {
                 }
 
                 bool pressed = readBool(fd);
+                if (pressed && !isFpcFod && !fodEnabled) {
+                    // Nobody waits for a finger, e.g. the device is unlocked already. Not on
+                    // fpc_fod, there fod is only enabled after the press.
+                    LOG(INFO) << "ignoring a press while fod is off";
+                    continue;
+                }
+
                 mDevice->extCmd(mDevice, COMMAND_FOD_PRESS_STATUS,
                                 pressed ? PARAM_FOD_PRESSED : PARAM_FOD_RELEASED);
 
                 // Request HBM
-                disp_local_hbm_req req;
-                req.base.flag = 0;
-                req.base.disp_id = MI_DISP_PRIMARY;
-                req.local_hbm_value = pressed ? LHBM_TARGET_BRIGHTNESS_WHITE_1000NIT
-                                              : LHBM_TARGET_BRIGHTNESS_OFF_FINGER_UP;
-                ioctl(disp_fd_.get(), MI_DISP_IOCTL_SET_LOCAL_HBM, &req);
+                setLocalHbm(pressed ? LHBM_TARGET_BRIGHTNESS_WHITE_1000NIT
+                                    : LHBM_TARGET_BRIGHTNESS_OFF_FINGER_UP);
             }
         }).detach();
          // Thread to listen for fod ui changes
@@ -205,11 +209,7 @@ class XiaomiSm6225UdfpsHander : public UdfpsHandler {
         LOG(INFO) << __func__ << " result: " << result << " vendorCode: " << vendorCode;
         if (result == FINGERPRINT_ACQUIRED_GOOD) {
             // Request to disable HBM already, even if the finger is still pressed
-            disp_local_hbm_req req;
-            req.base.flag = 0;
-            req.base.disp_id = MI_DISP_PRIMARY;
-            req.local_hbm_value = LHBM_TARGET_BRIGHTNESS_OFF_FINGER_UP;
-            ioctl(disp_fd_.get(), MI_DISP_IOCTL_SET_LOCAL_HBM, &req);
+            setLocalHbm(LHBM_TARGET_BRIGHTNESS_OFF_FINGER_UP);
             if (!enrolling) {
                 setFodStatus(FOD_STATUS_OFF);
             }
@@ -227,6 +227,16 @@ class XiaomiSm6225UdfpsHander : public UdfpsHandler {
             setFodStatus(FOD_STATUS_ON);
         } else if (isFpcFod && vendorCode == 22) {
             setFodStatus(FOD_STATUS_ON);
+        } else if (vendorCode == 23) {
+            /*
+             * After a successful unlock neither onFingerUp() nor cancel() is called, and the touch
+             * driver was told to turn fod off while the finger was still down. Tell it again.
+             */
+            setFingerDown(false);
+            if (!fodEnabled) {
+                setFodStatus(FOD_STATUS_OFF);
+                setLocalHbm(LHBM_TARGET_BRIGHTNESS_OFF_FINGER_UP);
+            }
         }
     }
 
@@ -257,12 +267,22 @@ class XiaomiSm6225UdfpsHander : public UdfpsHandler {
     fingerprint_device_t* mDevice;
     android::base::unique_fd touch_fd_;
     android::base::unique_fd disp_fd_;
-    bool enrolling = false;
+    std::atomic<bool> enrolling = false;
+    std::atomic<bool> fodEnabled = false;
     bool isFpcFod;
 
     void setFodStatus(int value) {
+        fodEnabled = value == FOD_STATUS_ON;
         int buf[MAX_BUF_SIZE] = {MI_DISP_PRIMARY, Touch_Fod_Enable, value};
         ioctl(touch_fd_.get(), TOUCH_IOC_SET_CUR_VALUE, &buf);
+    }
+
+    void setLocalHbm(int value) {
+        disp_local_hbm_req req;
+        req.base.flag = 0;
+        req.base.disp_id = MI_DISP_PRIMARY;
+        req.local_hbm_value = value;
+        ioctl(disp_fd_.get(), MI_DISP_IOCTL_SET_LOCAL_HBM, &req);
     }
 
     void setFingerDown(bool pressed) {
