@@ -18,6 +18,11 @@ find . -name "*.patch" | sort | while read -r patch; do
     patch="${patch#./}"
     project="${patch%/*}"
     file="${MY_DIR}/patches/${patch}"
+    if [ ! -d "${ANDROID_ROOT}/${project}" ]; then
+        # vendor/gapps is optional
+        echo "-- ${project}: not in this tree, skipped"
+        continue
+    fi
     cd "${ANDROID_ROOT}/${project}"
     if git apply --reverse --check "${file}" 2> /dev/null; then
         echo "-- ${project}: already applied"

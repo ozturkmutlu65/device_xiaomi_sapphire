@@ -1,0 +1,34 @@
+LatinIME of crDroid 14.0 has the same library.
+
+diff --git a/arm64/Android.bp b/arm64/Android.bp
+index 861f7f4..2503e40 100644
+--- a/arm64/Android.bp
++++ b/arm64/Android.bp
+@@ -8,27 +8,6 @@ soong_namespace {
+ 	],
+ }
+ 
+-cc_prebuilt_library_shared {
+-	name: "libjni_latinimegoogle",
+-	owner: "gapps",
+-	strip: {
+-		none: true,
+-	},
+-	target: {
+-		android_arm: {
+-			srcs: ["proprietary/product/lib/libjni_latinimegoogle.so"],
+-			shared_libs: ["libc", "libm", "libc++", "libdl", ],
+-		},
+-		android_arm64: {
+-			srcs: ["proprietary/product/lib64/libjni_latinimegoogle.so"],
+-			shared_libs: ["libc", "libm", "libc++", "libdl", ],
+-		},
+-	},
+-	compile_multilib: "both",
+-	prefer: true,
+-	product_specific: true,
+-}
+-
+ android_app_import {
+ 	name: "GmsCore",
+ 	owner: "gapps",
