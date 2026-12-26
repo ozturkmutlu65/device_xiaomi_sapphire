@@ -18,7 +18,8 @@ TARGET_DISABLE_EPPE := true
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # GApps, a small set of MindTheGapps: no Google app, TalkBack and Markup, the Play Store has
-# them. Built in when vendor/gapps is there, export WITH_GAPPS=false to leave them out
+# them, and no Google setup wizard, it crashes once Wi-Fi is connected and the ROM has its own.
+# Built in when vendor/gapps is there, export WITH_GAPPS=false to leave them out
 ifneq ($(wildcard vendor/gapps/arm64/arm64-vendor.mk),)
 WITH_GAPPS ?= true
 endif
@@ -26,8 +27,6 @@ ifeq ($(WITH_GAPPS),true)
 TARGET_IS_GROUPER := true
 $(call inherit-product, vendor/gapps/arm64/arm64-vendor.mk)
 PRODUCT_PACKAGES += \
-    GoogleRestore \
-    SetupWizard \
     SpeechServicesByGoogle
 endif
 

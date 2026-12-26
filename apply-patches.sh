@@ -27,6 +27,10 @@ find . -name "*.patch" | sort | while read -r patch; do
         echo "-- ${project}: only for ArrowOS, skipped"
         continue
     fi
+    if [[ "${patch}" == *.crdroid.patch && ! -f "${ANDROID_ROOT}/vendor/lineage/config/crdroid.mk" ]]; then
+        echo "-- ${project}: only for crDroid, skipped"
+        continue
+    fi
     cd "${ANDROID_ROOT}/${project}"
     if git apply --reverse --check "${file}" 2> /dev/null; then
         echo "-- ${project}: already applied"
