@@ -1,2 +1,0 @@
-# Used by sepolicy_vndr, only device/lineage/sepolicy defines it
-system_restricted_prop(xtra_control_prop)

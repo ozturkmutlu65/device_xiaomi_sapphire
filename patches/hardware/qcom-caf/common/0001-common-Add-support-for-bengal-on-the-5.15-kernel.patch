@@ -1,0 +1,27 @@
+diff --git a/BoardConfigQcom.mk b/BoardConfigQcom.mk
+index 9afd1b0..84c0d4d 100644
+--- a/BoardConfigQcom.mk
++++ b/BoardConfigQcom.mk
+@@ -178,6 +178,8 @@ else ifneq ($(filter $(UM_5_4_FAMILY),$(TARGET_BOARD_PLATFORM)),)
+     QCOM_HARDWARE_VARIANT := sm8350
+ else ifneq ($(filter $(UM_5_10_FAMILY),$(TARGET_BOARD_PLATFORM)),)
+     QCOM_HARDWARE_VARIANT := sm8450
++else ifeq ($(TARGET_BOARD_PLATFORM)$(TARGET_BOARD_SUFFIX),bengal_515)
++    QCOM_HARDWARE_VARIANT := sm6225
+ else ifneq ($(filter $(UM_5_15_FAMILY),$(TARGET_BOARD_PLATFORM)),)
+     QCOM_HARDWARE_VARIANT := sm8550
+ else
+diff --git a/qcom_defs.mk b/qcom_defs.mk
+index dbb542f..4e48018 100644
+--- a/qcom_defs.mk
++++ b/qcom_defs.mk
+@@ -11,3 +11,9 @@ UM_4_19_FAMILY := kona lito bengal
+ UM_5_4_FAMILY := lahaina holi
+ UM_5_10_FAMILY := taro parrot
+ UM_5_15_FAMILY := kalama crow
++
++# bengal on the 5.15 kernel (SM6225-AD / khaje) uses the 5.15 stack
++ifeq ($(TARGET_BOARD_PLATFORM)$(TARGET_BOARD_SUFFIX),bengal_515)
++UM_4_19_FAMILY := kona lito
++UM_5_15_FAMILY += bengal
++endif

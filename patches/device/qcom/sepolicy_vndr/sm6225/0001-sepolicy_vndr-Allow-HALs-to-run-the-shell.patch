@@ -1,0 +1,20 @@
+Same as in lineage-21.0-caf-sm8550: Android 14 QPR2 lets every domain run the shell.
+
+diff --git a/generic/vendor/common/vndr_hal_neverallow.te b/generic/vendor/common/vndr_hal_neverallow.te
+index 079979c..097845a 100644
+--- a/generic/vendor/common/vndr_hal_neverallow.te
++++ b/generic/vendor/common/vndr_hal_neverallow.te
+@@ -67,6 +67,12 @@ neverallow {
+ neverallow {
+   vendor_halserverdomain
+   - vendor_qtidataservices_app
+-} { file_type fs_type }:file execute_no_trans;
++} {
++  file_type
++  fs_type
++  # May invoke shell commands via /system/bin/sh
++  -shell_exec
++  -toolbox_exec
++}:file execute_no_trans;
+ neverallow { domain -init } vendor_halserverdomain:process transition;
+ neverallow *  { vendor_halserverdomain - vendor_qtidataservices_app }:process dyntransition;

@@ -64,9 +64,11 @@ fi
 
 function blob_fixup() {
     case "${1}" in
-        # Undo the Android 14 fixups in case SRC is an already patched vendor tree
         vendor/bin/hw/android.hardware.security.keymint-service-qti|vendor/lib64/libqtikeymint.so)
-            "${PATCHELF}" --remove-needed "android.hardware.security.rkp-V3-ndk.so" "${2}"
+            grep -q "android.hardware.security.rkp-V3-ndk.so" "${2}" || "${PATCHELF}" --add-needed "android.hardware.security.rkp-V3-ndk.so" "${2}"
+            ;;
+        vendor/lib64/hw/displayfeature.default.so|vendor/lib64/libdlbdsservice.so|vendor/lib64/libdlbpreg.so|vendor/lib64/libmifpext.so|vendor/lib64/soundfx/libhwdap.so|vendor/lib64/soundfx/libmisoundfx.so)
+            "${PATCHELF}" --replace-needed "libstagefright_foundation.so" "libstagefright_foundation-v33.so" "${2}"
             ;;
         vendor/etc/init/init.batterysecret.rc|vendor/etc/init/init.mi_thermald.rc)
             sed -i 's/on property:init.svc.vendor.charger=running/on charger/g' "${2}"

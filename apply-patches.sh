@@ -18,19 +18,6 @@ find . -name "*.patch" | sort | while read -r patch; do
     patch="${patch#./}"
     project="${patch%/*}"
     file="${MY_DIR}/patches/${patch}"
-    if [ ! -d "${ANDROID_ROOT}/${project}" ]; then
-        # only one of vendor/{arrow,bootleggers,lineage} exists
-        echo "-- ${project}: not in this tree, skipped"
-        continue
-    fi
-    if [[ "${patch}" == *.arrow.patch && ! -d "${ANDROID_ROOT}/vendor/arrow" ]]; then
-        echo "-- ${project}: only for ArrowOS, skipped"
-        continue
-    fi
-    if [[ "${patch}" == *.crdroid.patch && ! -f "${ANDROID_ROOT}/vendor/lineage/config/crdroid.mk" ]]; then
-        echo "-- ${project}: only for crDroid, skipped"
-        continue
-    fi
     cd "${ANDROID_ROOT}/${project}"
     if git apply --reverse --check "${file}" 2> /dev/null; then
         echo "-- ${project}: already applied"

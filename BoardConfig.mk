@@ -88,10 +88,7 @@ TARGET_RECOVERY_DEVICE_MODULES := init_sapphire
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_IMAGE_NAME := Image
 BOARD_KERNEL_PAGESIZE := 4096
-# releasetools of ArrowOS always writes gzip ramdisks, they boot fine: stay with them
-ifneq ($(wildcard vendor/lineage),)
 BOARD_RAMDISK_USE_LZ4 := true
-endif
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 
 BOARD_BOOT_HEADER_VERSION := 4
@@ -165,7 +162,7 @@ BOARD_SYSTEM_DLKMIMAGE_FILE_SYSTEM_TYPE := ext4
 BOARD_VENDOR_DLKMIMAGE_FILE_SYSTEM_TYPE := ext4
 
 BOARD_PRODUCTIMAGE_EXTFS_INODE_COUNT := -1
-ifneq ($(filter true,$(ARROW_GAPPS) $(WITH_GAPPS)),)
+ifneq ($(filter true,$(WITH_GAPPS)),)
 BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 104857600
 else
 BOARD_PRODUCTIMAGE_PARTITION_RESERVED_SIZE := 1610612736
@@ -214,16 +211,9 @@ BOOT_SECURITY_PATCH := 2024-08-01
 VENDOR_SECURITY_PATCH := $(BOOT_SECURITY_PATCH)
 
 # Sepolicy
-include device/qcom/sepolicy_vndr/SEPolicy.mk
-ifneq ($(wildcard device/lineage/sepolicy),)
+include device/qcom/sepolicy_vndr/sm6225/SEPolicy.mk
+include device/lineage/sepolicy/qcom/sepolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/lineage
-else
-# device/qcom/sepolicy_vndr only includes the qcom rules of LineageOS by itself
--include device/arrow/sepolicy/qcom/sepolicy.mk
--include device/bootleg/sepolicy/qcom/sepolicy.mk
-SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/non-lineage/public
-SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/non-lineage/private
-endif
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/private
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 
@@ -267,10 +257,8 @@ BOARD_AVB_ODM_ADD_HASHTREE_FOOTER_ARGS += --hash_algorithm sha256
 # VINTF
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     $(DEVICE_PATH)/configs/vintf/framework_compatibility_matrix.xml \
-    $(DEVICE_PATH)/configs/vintf/xiaomi_framework_compatibility_matrix.xml
-ifneq ($(wildcard vendor/lineage/config/device_framework_matrix.xml),)
-DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += vendor/lineage/config/device_framework_matrix.xml
-endif
+    $(DEVICE_PATH)/configs/vintf/xiaomi_framework_compatibility_matrix.xml \
+    vendor/lineage/config/device_framework_matrix.xml
 DEVICE_MANIFEST_FILE += \
     $(DEVICE_PATH)/configs/vintf/manifest.xml \
     $(DEVICE_PATH)/configs/vintf/network_manifest.xml
