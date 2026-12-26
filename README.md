@@ -25,7 +25,7 @@ repo sync -c -j8 --force-sync --no-clone-bundle --no-tags
 device/xiaomi/sapphire/apply-patches.sh   # again after every repo sync
 
 source build/envsetup.sh
-lunch lineage_sapphire-userdebug          # export WITH_GAPPS=false first to leave GApps out
+lunch lineage_sapphire-ap2a-userdebug     # export WITH_GAPPS=false first to leave GApps out
 m bacon
 device/xiaomi/sapphire/check-vendor.sh   # lists what is missing from vendor and odm
 ```
