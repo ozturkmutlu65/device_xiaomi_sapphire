@@ -10,7 +10,10 @@
 
 Work in progress, not built yet. The Android 13 tree is in the `lineage-20` branch.
 
-Left out for now: MiuiCamera, tethering offload (IPACM), Dolby's AC-3/E-AC-3/AC-4 decoders.
+Left out for now: tethering offload (IPACM), Dolby's AC-3/E-AC-3/AC-4 decoders.
+
+MiuiCamera comes from `device_xiaomi_miuicamera-sapphire` and `vendor_xiaomi_miuicamera-sapphire`
+(Git LFS) and replaces the camera of the ROM. Without them the ROM builds with its own camera.
 
 ## Build crDroid 10 (Android 14)
 
