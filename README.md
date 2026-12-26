@@ -30,6 +30,9 @@ m bacon
 device/xiaomi/sapphire/check-vendor.sh   # lists what is missing from vendor and odm
 ```
 
+The Phone and Messages apps are those of Google, they replace the ones of the ROM. They are in
+`google/` of the vendor tree and are left out together with the GApps.
+
 GApps are a small set of MindTheGapps. The LFS files of their repository are gone, sync it without
 them and take `GmsCore.apk` from the official package, it is the same file:
 
