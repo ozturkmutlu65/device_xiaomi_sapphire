@@ -1,0 +1,16 @@
+vendor/lineage of Android 14 defines qti_kernel_headers by itself.
+
+diff --git a/Android.bp b/Android.bp
+index 33b17df..16c971e 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -1,9 +1,3 @@
+-kernel_headers {
+-    name: "qti_kernel_headers",
+-    vendor_available: true,
+-    recovery_available: true,
+-}
+-
+ kernel_headers {
+     name: "qti_display_kernel_headers",
+     vendor_available: true,

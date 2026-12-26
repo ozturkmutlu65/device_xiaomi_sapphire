@@ -30,7 +30,18 @@ m bacon
 device/xiaomi/sapphire/check-vendor.sh   # lists what is missing from vendor and odm
 ```
 
-GApps are a small set of MindTheGapps. crDroid 14.0 stopped in May 2025.
+GApps are a small set of MindTheGapps. The LFS files of their repository are gone, sync it without
+them and take `GmsCore.apk` from the official package, it is the same file:
+
+```bash
+GIT_LFS_SKIP_SMUDGE=1 repo sync -c --force-sync --no-clone-bundle --no-tags vendor/gapps
+V=MindTheGapps-14.0.0-arm64-20250203_200051
+wget -O /tmp/mtg14.zip https://github.com/MindTheGapps/14.0.0-arm64/releases/download/$V/$V.zip
+unzip -p /tmp/mtg14.zip system/product/priv-app/GmsCore/GmsCore.apk > \
+    vendor/gapps/arm64/proprietary/product/priv-app/GmsCore/GmsCore.apk
+```
+
+crDroid 14.0 stopped in May 2025.
 
 ## Apps
 
@@ -44,7 +55,8 @@ from source. The ROM build signs them. To update one, replace the APK.
 
 The same Android 13 blobs as in `lineage-20`, with `extract-files.sh` adapting a few of them:
 keymint needs `rkp-V3`, and the ones that use `ALooper` and `AMessage` need
-`libstagefright_foundation` of Android 13.
+`libstagefright_foundation` of Android 13. The Qualcomm apps and libraries in system_ext and
+product come from the Android 14 tree of crDroid, except FM.
 
 ## Credits
 
