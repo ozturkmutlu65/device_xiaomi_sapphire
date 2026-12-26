@@ -637,5 +637,57 @@ PRODUCT_COPY_FILES += \
 # Inherit from the proprietary files makefile.
 $(call inherit-product, vendor/xiaomi/sapphire/sapphire-vendor.mk)
 
+# VNDK
+# crDroid 14.0 builds without the VNDK APEX. The blobs need these from it, dlopen() fails on
+# what no source module of the vendor image pulls in, e.g. libpiex for the ultrawide camera.
+PRODUCT_PACKAGES += \
+    android.hardware.graphics.allocator@4.0.vendor \
+    android.hardware.graphics.bufferqueue@1.0.vendor \
+    android.hardware.graphics.bufferqueue@2.0.vendor \
+    android.hardware.graphics.common@1.0.vendor \
+    android.hardware.graphics.common@1.1.vendor \
+    android.hardware.graphics.common@1.2.vendor \
+    android.hardware.graphics.mapper@2.0.vendor \
+    android.hardware.graphics.mapper@2.1.vendor \
+    android.hardware.graphics.mapper@3.0.vendor \
+    android.hardware.graphics.mapper@4.0.vendor \
+    android.hardware.media.bufferpool@2.0.vendor \
+    android.hardware.media.omx@1.0.vendor \
+    android.hardware.media@1.0.vendor \
+    android.hidl.memory@1.0.vendor \
+    android.hidl.safe_union@1.0.vendor \
+    libaudioroute.vendor \
+    libaudioutils.vendor \
+    libbase.vendor \
+    libbinder.vendor \
+    libc++.vendor \
+    libcamera_metadata.vendor \
+    libcodec2.vendor \
+    libcrypto.vendor \
+    libcutils.vendor \
+    libdmabufheap.vendor \
+    libexpat.vendor \
+    libfmq.vendor \
+    libgralloctypes.vendor \
+    libhardware.vendor \
+    libhardware_legacy.vendor \
+    libhidlbase.vendor \
+    libhidlmemory.vendor \
+    libion.vendor \
+    libjpeg.vendor \
+    libnl.vendor \
+    libpiex.vendor \
+    libpng.vendor \
+    libpower.vendor \
+    libprocessgroup.vendor \
+    libssl.vendor \
+    libstagefright_foundation.vendor \
+    libtinyalsa.vendor \
+    libtinyxml2.vendor \
+    libui.vendor \
+    libutils.vendor \
+    libxml2.vendor \
+    libz.vendor
+
 # MiuiCamera, optional
 $(call inherit-product-if-exists, device/xiaomi/miuicamera-sapphire/device.mk)

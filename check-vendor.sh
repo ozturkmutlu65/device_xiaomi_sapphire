@@ -99,7 +99,8 @@ def parse(path):
 system = set()
 with open(vndk) as f:
     for line in f:
-        m = re.match(r'(?:LLNDK|VNDK-[\w-]+): (\S+)', line)
+        # Without the VNDK APEX everything but the LLNDK has to be in the image
+        m = re.match(r'LLNDK: (\S+)', line)
         if m:
             system.add(m[1])
 
