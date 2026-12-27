@@ -1,0 +1,197 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mutlu <ozturkmutlu65@users.noreply.github.com>
+Date: Mon, 28 Dec 2026 00:30:40 +0300
+Subject: [PATCH] display: Include the C++ headers that are used
+
+The libc++ in Android 17 QPR2 no longer pulls them in through other headers.
+---
+ composer/hwc_layers.cpp             | 1 +
+ composer/hwc_layers.h               | 1 +
+ gralloc/gr_allocator.cpp            | 1 +
+ gralloc/gr_allocator.h              | 1 +
+ gralloc/gr_buf_mgr.cpp              | 1 +
+ gralloc/gr_buf_mgr.h                | 2 ++
+ gralloc/gr_device_impl.cpp          | 1 +
+ gralloc/gr_device_impl.h            | 1 +
+ libhistogram/histogram_collector.h  | 1 +
+ libhistogram/ringbuffer.cpp         | 1 +
+ sde-drm/drm_panel_feature_mgr.cpp   | 1 +
+ sdm/include/utils/sys.h             | 1 +
+ services/config/src/device_impl.cpp | 2 ++
+ services/config/src/device_impl.h   | 2 ++
+ 14 files changed, 17 insertions(+)
+
+diff --git a/composer/hwc_layers.cpp b/composer/hwc_layers.cpp
+index 7500dbc..1688a84 100644
+--- a/composer/hwc_layers.cpp
++++ b/composer/hwc_layers.cpp
+@@ -24,6 +24,7 @@
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
+ 
++#include <atomic>
+ #include "hwc_layers.h"
+ #include <qd_utils.h>
+ #include <utils/debug.h>
+diff --git a/composer/hwc_layers.h b/composer/hwc_layers.h
+index 11aa22c..97e7517 100644
+--- a/composer/hwc_layers.h
++++ b/composer/hwc_layers.h
+@@ -30,6 +30,7 @@
+ /* This class translates HWC2 Layer functions to the SDM LayerStack
+  */
+ 
++#include <atomic>
+ #include <QtiGralloc.h>
+ #include <core/layer_stack.h>
+ #include <core/layer_buffer.h>
+diff --git a/gralloc/gr_allocator.cpp b/gralloc/gr_allocator.cpp
+index 07dccdc..bda2748 100644
+--- a/gralloc/gr_allocator.cpp
++++ b/gralloc/gr_allocator.cpp
+@@ -33,6 +33,7 @@
+  * SPDX-License-Identifier: BSD-3-Clause-Clear
+  */
+ 
++#include <memory>
+ #include <log/log.h>
+ #include <cutils/properties.h>
+ #include <algorithm>
+diff --git a/gralloc/gr_allocator.h b/gralloc/gr_allocator.h
+index 947071f..bed3459 100644
+--- a/gralloc/gr_allocator.h
++++ b/gralloc/gr_allocator.h
+@@ -30,6 +30,7 @@
+ #ifndef __GR_ALLOCATOR_H__
+ #define __GR_ALLOCATOR_H__
+ 
++#include <memory>
+ #include <vector>
+ 
+ #include "gr_buf_descriptor.h"
+diff --git a/gralloc/gr_buf_mgr.cpp b/gralloc/gr_buf_mgr.cpp
+index 933df01..7ee7641 100644
+--- a/gralloc/gr_buf_mgr.cpp
++++ b/gralloc/gr_buf_mgr.cpp
+@@ -55,6 +55,7 @@
+ 
+ #define DEBUG 0
+ 
++#include <memory>
+ #include "gr_buf_mgr.h"
+ 
+ #include <QtiGralloc.h>
+diff --git a/gralloc/gr_buf_mgr.h b/gralloc/gr_buf_mgr.h
+index 8c4ea2d..90c011c 100644
+--- a/gralloc/gr_buf_mgr.h
++++ b/gralloc/gr_buf_mgr.h
+@@ -56,6 +56,8 @@
+ #ifndef __GR_BUF_MGR_H__
+ #define __GR_BUF_MGR_H__
+ 
++#include <memory>
++#include <sstream>
+ #include <pthread.h>
+ 
+ #include <mutex>
+diff --git a/gralloc/gr_device_impl.cpp b/gralloc/gr_device_impl.cpp
+index c2d5b04..0281021 100644
+--- a/gralloc/gr_device_impl.cpp
++++ b/gralloc/gr_device_impl.cpp
+@@ -64,6 +64,7 @@
+ */
+ 
+ #define ATRACE_TAG (ATRACE_TAG_GRAPHICS | ATRACE_TAG_HAL)
++#include <memory>
+ #include <log/log.h>
+ #include <cutils/trace.h>
+ #include <sync/sync.h>
+diff --git a/gralloc/gr_device_impl.h b/gralloc/gr_device_impl.h
+index 9b98122..f00c628 100644
+--- a/gralloc/gr_device_impl.h
++++ b/gralloc/gr_device_impl.h
+@@ -30,6 +30,7 @@
+ #ifndef __GR_DEVICE_IMPL_H__
+ #define __GR_DEVICE_IMPL_H__
+ 
++#include <memory>
+ #include <hardware/gralloc1.h>
+ #include <hardware/hardware.h>
+ #include "gr_buf_mgr.h"
+diff --git a/libhistogram/histogram_collector.h b/libhistogram/histogram_collector.h
+index f9ed27d..6326b17 100644
+--- a/libhistogram/histogram_collector.h
++++ b/libhistogram/histogram_collector.h
+@@ -16,6 +16,7 @@
+ 
+ #ifndef HISTOGRAM_HISTOGRAM_COLLECTOR_H_
+ #define HISTOGRAM_HISTOGRAM_COLLECTOR_H_
++#include <memory>
+ #include <android-base/thread_annotations.h>
+ #include <condition_variable>
+ #include <mutex>
+diff --git a/libhistogram/ringbuffer.cpp b/libhistogram/ringbuffer.cpp
+index 6bedd95..31040b6 100644
+--- a/libhistogram/ringbuffer.cpp
++++ b/libhistogram/ringbuffer.cpp
+@@ -13,6 +13,7 @@
+  * See the License for the specific language governing permissions and
+  * limitations under the License.
+  */
++#include <chrono>
+ #include <cutils/compiler.h>
+ #include <log/log.h>
+ #include <unistd.h>
+diff --git a/sde-drm/drm_panel_feature_mgr.cpp b/sde-drm/drm_panel_feature_mgr.cpp
+index 2d529a4..97c864d 100644
+--- a/sde-drm/drm_panel_feature_mgr.cpp
++++ b/sde-drm/drm_panel_feature_mgr.cpp
+@@ -27,6 +27,7 @@
+ *
+ */
+ 
++#include <algorithm>
+ #include <sstream>
+ #include <errno.h>
+ #include <string>
+diff --git a/sdm/include/utils/sys.h b/sdm/include/utils/sys.h
+index f2357ca..490f821 100644
+--- a/sdm/include/utils/sys.h
++++ b/sdm/include/utils/sys.h
+@@ -25,6 +25,7 @@
+ #ifndef __SYS_H__
+ #define __SYS_H__
+ 
++#include <string>
+ #include <sys/eventfd.h>
+ #include <dlfcn.h>
+ #include <unistd.h>
+diff --git a/services/config/src/device_impl.cpp b/services/config/src/device_impl.cpp
+index 73eeb25..f037e91 100644
+--- a/services/config/src/device_impl.cpp
++++ b/services/config/src/device_impl.cpp
+@@ -63,6 +63,8 @@
+ * IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ */
+ 
++#include <memory>
++#include <mutex>
+ #include <cinttypes>
+ #include <string>
+ #include <vector>
+diff --git a/services/config/src/device_impl.h b/services/config/src/device_impl.h
+index 07181cf..b26d161 100644
+--- a/services/config/src/device_impl.h
++++ b/services/config/src/device_impl.h
+@@ -66,6 +66,8 @@
+ #ifndef __DEVICE_IMPL_H__
+ #define __DEVICE_IMPL_H__
+ 
++#include <memory>
++#include <mutex>
+ #include <vendor/display/config/2.0/IDisplayConfig.h>
+ #include <hidl/HidlSupport.h>
+ #include <log/log.h>
+-- 
+2.43.0
+

@@ -1,0 +1,52 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mutlu <ozturkmutlu65@users.noreply.github.com>
+Date: Mon, 28 Dec 2026 00:30:40 +0300
+Subject: [PATCH] ipacfg: Include the C++ headers that are used
+
+The libc++ in Android 17 QPR2 no longer pulls them in through other headers.
+---
+ hal/src/IpaEventRelay.cpp          | 1 +
+ ipacm/inc/IPACM_OffloadManager.h   | 1 +
+ ipacm/src/IPACM_OffloadManager.cpp | 2 ++
+ 3 files changed, 4 insertions(+)
+
+diff --git a/hal/src/IpaEventRelay.cpp b/hal/src/IpaEventRelay.cpp
+index 8eb0570..c52d502 100644
+--- a/hal/src/IpaEventRelay.cpp
++++ b/hal/src/IpaEventRelay.cpp
+@@ -28,6 +28,7 @@
+  */
+ #define LOG_TAG "IPAHALService/IpaEventRelay"
+ /* External Includes */
++#include <functional>
+ #include <cutils/log.h>
+ //#include <hidl/Status.h> //TODO: Might be easier to return Status
+ 
+diff --git a/ipacm/inc/IPACM_OffloadManager.h b/ipacm/inc/IPACM_OffloadManager.h
+index 146fde8..1dd5248 100644
+--- a/ipacm/inc/IPACM_OffloadManager.h
++++ b/ipacm/inc/IPACM_OffloadManager.h
+@@ -29,6 +29,7 @@
+ #ifndef _IPACM_OFFLOAD_MANAGER_H_
+ #define _IPACM_OFFLOAD_MANAGER_H_
+ 
++#include <vector>
+ #include <list>
+ #include <stdint.h>
+ #include <IOffloadManager.h>
+diff --git a/ipacm/src/IPACM_OffloadManager.cpp b/ipacm/src/IPACM_OffloadManager.cpp
+index 0a1b36f..f0e132b 100644
+--- a/ipacm/src/IPACM_OffloadManager.cpp
++++ b/ipacm/src/IPACM_OffloadManager.cpp
+@@ -43,6 +43,8 @@ SPDX-License-Identifier: BSD-3-Clause-Clear
+   Skylar Chang
+ 
+ */
++#include <algorithm>
++#include <vector>
+ #include <IPACM_OffloadManager.h>
+ #include <sys/ioctl.h>
+ #include <net/if.h>
+-- 
+2.43.0
+

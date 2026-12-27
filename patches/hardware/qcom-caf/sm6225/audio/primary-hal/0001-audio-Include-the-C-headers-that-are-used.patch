@@ -1,0 +1,200 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mutlu <ozturkmutlu65@users.noreply.github.com>
+Date: Mon, 28 Dec 2026 00:30:39 +0300
+Subject: [PATCH] audio: Include the C++ headers that are used
+
+The libc++ in Android 17 QPR2 no longer pulls them in through other headers.
+---
+ hal/AudioDevice.cpp                 | 1 +
+ hal/AudioDevice.h                   | 1 +
+ hal/AudioStream.cpp                 | 1 +
+ hal/AudioStream.h                   | 2 ++
+ hal/AudioVoice.cpp                  | 1 +
+ hal/AudioVoice.h                    | 1 +
+ hal/audio_extn/AudioExtn.cpp        | 2 ++
+ hal/audio_extn/AudioExtn.h          | 1 +
+ hal/audio_extn/FM.cpp               | 1 +
+ hal/audio_extn/Gef.cpp              | 1 +
+ hal/audio_extn/Hfp.cpp              | 1 +
+ hal/audio_extn/audio_extn.h         | 1 +
+ hal/audio_extn/battery_listener.cpp | 5 +++++
+ hal/audio_extn/soundtrigger.cpp     | 1 +
+ 14 files changed, 20 insertions(+)
+
+diff --git a/hal/AudioDevice.cpp b/hal/AudioDevice.cpp
+index 0a8994e..524ee2f 100644
+--- a/hal/AudioDevice.cpp
++++ b/hal/AudioDevice.cpp
+@@ -45,6 +45,7 @@
+ #define MIN_CHANNEL_COUNT 1
+ #define MAX_CHANNEL_COUNT 8
+ 
++#include <memory>
+ #include "AudioCommon.h"
+ 
+ #include "AudioDevice.h"
+diff --git a/hal/AudioDevice.h b/hal/AudioDevice.h
+index 9eb8c91..d21b4a1 100644
+--- a/hal/AudioDevice.h
++++ b/hal/AudioDevice.h
+@@ -35,6 +35,7 @@
+ #ifndef ANDROID_HARDWARE_AHAL_ADEVICE_H_
+ #define ANDROID_HARDWARE_AHAL_ADEVICE_H_
+ 
++#include <memory>
+ #include <stdlib.h>
+ #include <unistd.h>
+ #include <mutex>
+diff --git a/hal/AudioStream.cpp b/hal/AudioStream.cpp
+index 4234cf5..964a533 100755
+--- a/hal/AudioStream.cpp
++++ b/hal/AudioStream.cpp
+@@ -34,6 +34,7 @@
+ #define LOG_NDEBUG 0
+ #define LOG_TAG "AHAL: AudioStream"
+ #define ATRACE_TAG (ATRACE_TAG_AUDIO | ATRACE_TAG_HAL)
++#include <memory>
+ #include "AudioCommon.h"
+ 
+ #include "AudioDevice.h"
+diff --git a/hal/AudioStream.h b/hal/AudioStream.h
+index 11b9a2c..7e59f5e 100755
+--- a/hal/AudioStream.h
++++ b/hal/AudioStream.h
+@@ -36,6 +36,8 @@
+ #ifndef ANDROID_HARDWARE_AHAL_ASTREAM_H_
+ #define ANDROID_HARDWARE_AHAL_ASTREAM_H_
+ 
++#include <condition_variable>
++#include <memory>
+ #include <stdlib.h>
+ #include <unistd.h>
+ 
+diff --git a/hal/AudioVoice.cpp b/hal/AudioVoice.cpp
+index 755c08d..5b94e75 100644
+--- a/hal/AudioVoice.cpp
++++ b/hal/AudioVoice.cpp
+@@ -35,6 +35,7 @@
+ #define ATRACE_TAG (ATRACE_TAG_AUDIO|ATRACE_TAG_HAL)
+ #define LOG_NDEBUG 0
+ 
++#include <memory>
+ #include <stdio.h>
+ #include <cutils/str_parms.h>
+ #include "audio_extn.h"
+diff --git a/hal/AudioVoice.h b/hal/AudioVoice.h
+index a2a79a0..0f64f60 100644
+--- a/hal/AudioVoice.h
++++ b/hal/AudioVoice.h
+@@ -34,6 +34,7 @@
+ #ifndef ANDROID_HARDWARE_AHAL_VOICE_H_
+ #define ANDROID_HARDWARE_AHAL_VOICE_H_
+ 
++#include <memory>
+ #include "AudioStream.h"
+ 
+ #define BASE_SESS_IDX       0
+diff --git a/hal/audio_extn/AudioExtn.cpp b/hal/audio_extn/AudioExtn.cpp
+index 64c8bd6..f482dde 100644
+--- a/hal/audio_extn/AudioExtn.cpp
++++ b/hal/audio_extn/AudioExtn.cpp
+@@ -62,6 +62,8 @@
+  */
+ 
+ #define LOG_TAG "AHAL: AudioExtn"
++#include <algorithm>
++#include <memory>
+ #include <dlfcn.h>
+ #include <unistd.h>
+ #include "AudioExtn.h"
+diff --git a/hal/audio_extn/AudioExtn.h b/hal/audio_extn/AudioExtn.h
+index 92f4f85..d922e77 100644
+--- a/hal/audio_extn/AudioExtn.h
++++ b/hal/audio_extn/AudioExtn.h
+@@ -33,6 +33,7 @@
+ 
+ #ifndef AUDIOEXTN_H
+ #define AUDIOEXTN_H
++#include <memory>
+ #include <atomic>
+ #include <cutils/str_parms.h>
+ #include <set>
+diff --git a/hal/audio_extn/FM.cpp b/hal/audio_extn/FM.cpp
+index 8c70b77..8f3af83 100644
+--- a/hal/audio_extn/FM.cpp
++++ b/hal/audio_extn/FM.cpp
+@@ -30,6 +30,7 @@
+ #define LOG_TAG "AHAL: FM"
+ #define LOG_NDDEBUG 0
+ 
++#include <memory>
+ #include <errno.h>
+ #include <math.h>
+ #include <log/log.h>
+diff --git a/hal/audio_extn/Gef.cpp b/hal/audio_extn/Gef.cpp
+index 56f7320..24e9105 100644
+--- a/hal/audio_extn/Gef.cpp
++++ b/hal/audio_extn/Gef.cpp
+@@ -30,6 +30,7 @@
+ #define LOG_TAG "AHAL: audio_hw_generic_effect"
+ #define LOG_NDDEBUG 0
+ 
++#include <memory>
+ #include "AudioDevice.h"
+ #include "audio_extn.h"
+ #include "AudioCommon.h"
+diff --git a/hal/audio_extn/Hfp.cpp b/hal/audio_extn/Hfp.cpp
+index e7b93cd..2b8abc3 100644
+--- a/hal/audio_extn/Hfp.cpp
++++ b/hal/audio_extn/Hfp.cpp
+@@ -98,6 +98,7 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ #define LOG_TAG "AHAL: hfp"
+ #define LOG_NDDEBUG 0
+ 
++#include <memory>
+ #include <errno.h>
+ #include <math.h>
+ #include "AudioCommon.h"
+diff --git a/hal/audio_extn/audio_extn.h b/hal/audio_extn/audio_extn.h
+index 0d53c2c..d59bf64 100644
+--- a/hal/audio_extn/audio_extn.h
++++ b/hal/audio_extn/audio_extn.h
+@@ -27,6 +27,7 @@
+  * IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+  */
+ 
++#include <memory>
+ #include "AudioDevice.h"
+ #include "AudioStream.h"
+ 
+diff --git a/hal/audio_extn/battery_listener.cpp b/hal/audio_extn/battery_listener.cpp
+index f7b3eef..efd33fc 100644
+--- a/hal/audio_extn/battery_listener.cpp
++++ b/hal/audio_extn/battery_listener.cpp
+@@ -32,6 +32,11 @@
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
+ #define LOG_TAG "audio_hw::BatteryListener"
++#include <condition_variable>
++#include <functional>
++#include <memory>
++#include <mutex>
++#include <string>
+ #include <log/log.h>
+ #ifdef QTI_HEALTH
+ #include <android/binder_manager.h>
+diff --git a/hal/audio_extn/soundtrigger.cpp b/hal/audio_extn/soundtrigger.cpp
+index 6d89792..15aec12 100644
+--- a/hal/audio_extn/soundtrigger.cpp
++++ b/hal/audio_extn/soundtrigger.cpp
+@@ -62,6 +62,7 @@
+ /* #define LOG_NDEBUG 0 */
+ #define LOG_NDDEBUG 0
+ 
++#include <memory>
+ #include <errno.h>
+ #include <stdbool.h>
+ #include <stdlib.h>
+-- 
+2.43.0
+
