@@ -23,7 +23,7 @@ persist.vendor.dpm.feature=11
 persist.sys.gps.fence=true
 
 # Graphics
-ro.surface_flinger.supports_background_blur=0
+persist.sysui.disableBlur=true
 
 # Media
 vendor.media.target_variant=_khaje_v0
