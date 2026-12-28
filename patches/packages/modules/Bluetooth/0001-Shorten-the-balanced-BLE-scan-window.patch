@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mutlu <ozturkmutlu65@users.noreply.github.com>
+Date: Mon, 28 Dec 2026 17:18:07 +0300
+Subject: [PATCH] Shorten the balanced BLE scan window
+
+Google Play services keeps a balanced scan running for Fast Pair while the
+headset is connected. With 183 ms out of every 730 ms it takes a quarter of
+the radio time and the A2DP stream stutters. Scan for 20 ms instead.
+---
+ android/app/src/com/android/bluetooth/le_scan/ScanUtil.kt | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/android/app/src/com/android/bluetooth/le_scan/ScanUtil.kt b/android/app/src/com/android/bluetooth/le_scan/ScanUtil.kt
+index db2c304..002d99c 100644
+--- a/android/app/src/com/android/bluetooth/le_scan/ScanUtil.kt
++++ b/android/app/src/com/android/bluetooth/le_scan/ScanUtil.kt
+@@ -71,5 +71,5 @@ object ScanUtil {
+     const val SCAN_MODE_LOW_POWER_WINDOW_MS = 140
+     const val SCAN_MODE_LOW_POWER_INTERVAL_MS = 1400
+-    const val SCAN_MODE_BALANCED_WINDOW_MS = 183
++    const val SCAN_MODE_BALANCED_WINDOW_MS = 20
+     const val SCAN_MODE_BALANCED_INTERVAL_MS = 730
+     const val SCAN_MODE_LOW_LATENCY_WINDOW_MS = 100
+@@ -78,5 +78,5 @@ object ScanUtil {
+     @JvmField val SCAN_MODE_SCREEN_OFF_LOW_POWER_WINDOW = 512.milliseconds.toJavaDuration()
+     @JvmField val SCAN_MODE_SCREEN_OFF_LOW_POWER_INTERVAL = 10240.milliseconds.toJavaDuration()
+-    @JvmField val SCAN_MODE_SCREEN_OFF_BALANCED_WINDOW = 183.milliseconds.toJavaDuration()
++    @JvmField val SCAN_MODE_SCREEN_OFF_BALANCED_WINDOW = 20.milliseconds.toJavaDuration()
+     @JvmField val SCAN_MODE_SCREEN_OFF_BALANCED_INTERVAL = 730.milliseconds.toJavaDuration()
+ 
+-- 
+2.43.0
+
