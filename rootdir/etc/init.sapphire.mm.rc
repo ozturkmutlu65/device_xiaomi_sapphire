@@ -1,0 +1,12 @@
+#
+# Copyright (C) 2026 The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+# This is on system_ext because vendor_init may not write to
+# sysfs_lru_gen_enabled.
+#
+
+on post-fs-data
+    # The kernel is built with MGLRU, but it is off by default
+    write /sys/kernel/mm/lru_gen/enabled y
