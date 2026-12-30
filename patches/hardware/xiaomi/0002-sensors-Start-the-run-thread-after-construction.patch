@@ -1,0 +1,68 @@
+From c865a7100bcae8e78d5abed75ebdd8ca27bfc31d Mon Sep 17 00:00:00 2001
+From: Mutlu <ozturkmutlu65@users.noreply.github.com>
+Date: Wed, 30 Dec 2026 15:18:20 +0300
+Subject: [PATCH 2/2] sensors: Start the run thread after construction
+
+Taken from Evolution-X-Devices/hardware_xiaomi (cnb-q2).
+---
+ sensors/v2/Sensor.cpp      | 9 ++++++++-
+ sensors/v2/Sensor.h        | 3 +++
+ sensors/v2/SensorsSubHal.h | 1 +
+ 3 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/sensors/v2/Sensor.cpp b/sensors/v2/Sensor.cpp
+index 77577e6..12ba674 100644
+--- a/sensors/v2/Sensor.cpp
++++ b/sensors/v2/Sensor.cpp
+@@ -78,6 +78,11 @@ Sensor::Sensor(int32_t sensorHandle, ISensorsEventCallback* callback)
+     mSensorInfo.fifoMaxEventCount = 0;
+     mSensorInfo.requiredPermission = "";
+     mSensorInfo.flags = 0;
++}
++
++void Sensor::start() {
++    // Started here, not in the constructor: a thread started there can call the base run()
++    // before the derived vtable is set, which spins with mRunMutex held once enabled.
+     mRunThread = std::thread(startThread, this);
+ }
+ 
+@@ -90,7 +95,9 @@ Sensor::~Sensor() {
+         mIsEnabled = false;
+         mWaitCV.notify_all();
+     }
+-    mRunThread.join();
++    if (mRunThread.joinable()) {
++        mRunThread.join();
++    }
+ }
+ 
+ const SensorInfo& Sensor::getSensorInfo() const {
+diff --git a/sensors/v2/Sensor.h b/sensors/v2/Sensor.h
+index 25def1d..b1957a4 100644
+--- a/sensors/v2/Sensor.h
++++ b/sensors/v2/Sensor.h
+@@ -52,6 +52,9 @@ class Sensor {
+     Sensor(int32_t sensorHandle, ISensorsEventCallback* callback);
+     virtual ~Sensor();
+ 
++    // Starts the run thread; call only once the derived object is fully constructed.
++    void start();
++
+     const SensorInfo& getSensorInfo() const;
+     virtual void batch(int32_t samplingPeriodNs);
+     virtual void activate(bool enable);
+diff --git a/sensors/v2/SensorsSubHal.h b/sensors/v2/SensorsSubHal.h
+index 7ac9ac2..5bbcdb1 100644
+--- a/sensors/v2/SensorsSubHal.h
++++ b/sensors/v2/SensorsSubHal.h
+@@ -75,6 +75,7 @@ class SensorsSubHal : public ISensorsSubHal, public ISensorsEventCallback {
+         std::shared_ptr<SensorType> sensor =
+                 std::make_shared<SensorType>(mNextHandle++ /* sensorHandle */, this /* callback */);
+         mSensors[sensor->getSensorInfo().sensorHandle] = sensor;
++        sensor->start();
+     }
+ 
+     std::map<int32_t, std::shared_ptr<Sensor>> mSensors;
+-- 
+2.43.0
+
