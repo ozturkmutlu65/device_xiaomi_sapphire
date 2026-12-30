@@ -66,6 +66,14 @@
 # be added to search path for firmware loading
 firmware_directories /vendor/firmware_mnt/image/
 
+# Label /sys on all cores during the cold boot. One thread takes seconds for it
+# and the rest of the boot waits
+parallel_restorecon enabled
+parallel_restorecon_dir /sys
+parallel_restorecon_dir /sys/devices
+parallel_restorecon_dir /sys/devices/platform
+parallel_restorecon_dir /sys/devices/platform/soc
+
 subsystem dma_heap
     devname uevent_devpath
     dirname /dev/dma_heap
