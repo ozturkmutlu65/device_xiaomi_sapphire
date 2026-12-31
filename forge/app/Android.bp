@@ -1,0 +1,64 @@
+//
+// SPDX-FileCopyrightText: 2026 Mutlu
+// SPDX-License-Identifier: Apache-2.0
+//
+// Forge, the performance app of sapphire, built from source in the ROM.
+//
+
+// In the ROM the app shares the system UID, so that it can write the CPU and GPU nodes. The
+// Gradle APK isn't signed with the platform key and can't, so the attribute is added only here.
+genrule {
+    name: "Forge_manifest",
+    srcs: ["src/main/AndroidManifest.xml"],
+    out: ["AndroidManifest.xml"],
+    cmd: "sed 's/package=\"com.android.forge\"/& android:sharedUserId=\"android.uid.system\"/' $(in) > $(out)",
+}
+
+android_app {
+    name: "Forge",
+
+    srcs: ["src/main/java/**/*.kt"],
+    resource_dirs: ["src/main/res"],
+    manifest: ":Forge_manifest",
+
+    certificate: "platform",
+    platform_apis: true,
+    privileged: true,
+    system_ext_specific: true,
+
+    aaptflags: [
+        "--version-name",
+        "1.0",
+        "--version-code",
+        "1",
+    ],
+
+    static_libs: [
+        "androidx.activity_activity-compose",
+        "androidx.compose.animation_animation",
+        "androidx.compose.animation_animation-core",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.foundation_foundation-layout",
+        "androidx.compose.material_material-icons-core",
+        "androidx.compose.material_material-icons-extended",
+        "androidx.compose.material3_material3",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.runtime_runtime-saveable",
+        "androidx.compose.ui_ui",
+        "androidx.compose.ui_ui-geometry",
+        "androidx.compose.ui_ui-graphics",
+        "androidx.compose.ui_ui-text",
+        "androidx.compose.ui_ui-unit",
+        "androidx.core_core-ktx",
+        "androidx.lifecycle_lifecycle-runtime",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "kotlin-stdlib",
+        "kotlinx-coroutines-android",
+    ],
+
+    optimize: {
+        optimize: true,
+        proguard_flags_files: ["proguard-rules.pro"],
+        shrink_resources: true,
+    },
+}

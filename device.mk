@@ -328,6 +328,9 @@ PRODUCT_COPY_FILES += \
 # FastCharge
 $(call inherit-product, packages/apps/FastCharge/fastcharge.mk)
 
+# Forge
+$(call inherit-product, $(LOCAL_PATH)/forge/forge.mk)
+
 # Input
 PRODUCT_COPY_FILES += \
     $(call find-copy-subdir-files,*,$(LOCAL_PATH)/configs/idc/,$(TARGET_COPY_OUT_SYSTEM)/usr/idc) \

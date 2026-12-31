@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Forge</string>
+    <string name="gpu" translatable="false">GPU</string>
+    <string name="gpu_load" translatable="false">GPU %1$d%%</string>
+    <string name="heat_now" translatable="false">%1$.1f °C</string>
+    <string name="mhz" translatable="false">%1$d MHz</string>
+    <string name="mhz_unit" translatable="false">MHz</string>
+    <string name="hz" translatable="false">%1$d Hz</string>
+    <string name="app_search">Search apps</string>
+    <string name="back">Back</string>
+    <string name="dynamic_color">Wallpaper colors</string>
+    <string name="pure_black">Pure black background</string>
+    <string name="reset_all">Reset everything</string>
+    <string name="section_look">Look</string>
+    <string name="settings">Settings</string>
+    <string name="theme_system">Same as the system</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="app_default">Default</string>
+    <string name="apps">Settings for apps</string>
+    <string name="apps_about">An app gets its settings while it is open. After that, your own profile is back.</string>
+    <string name="apps_none">Same for all apps</string>
+    <string name="at_least">at least %1$s</string>
+    <string name="up_to">up to %1$s</string>
+    <string name="back_to_stock">Reset</string>
+    <string name="block_stock">As set by the ROM</string>
+    <string name="by_app">The open app uses: %1$s</string>
+    <string name="cancel">Cancel</string>
+    <string name="cleaner">Speaker cleaner</string>
+    <string name="cleaner_summary">Pushes water and dust out with sound</string>
+    <string name="cleaner_about">Plays a loud, deep tone for 30 seconds. Hold the phone with the speaker facing down and away from your ears.</string>
+    <string name="cleaner_headphones">Disconnect headphones and other audio devices first.</string>
+    <string name="cpu_big">Performance cores</string>
+    <string name="cpu_little">Efficiency cores</string>
+    <string name="custom_in_use">These belong to the Custom profile, which is in use.</string>
+    <string name="custom_not_in_use">These belong to the Custom profile. Changing something switches to it.</string>
+    <string name="done">Done</string>
+    <string name="frequencies">Frequency limits</string>
+    <string name="highest">Highest</string>
+    <string name="lowest">Lowest</string>
+    <string name="game_heat">Game heat limits</string>
+    <string name="game_heat_summary">Slows down later when the phone gets warm</string>
+    <string name="governor">Governor</string>
+    <string name="governor_load">Follows the load</string>
+    <string name="governor_performance">Always the highest frequency. Drains the battery and heats up.</string>
+    <string name="governor_powersave">Always the lowest frequency. The phone gets slow.</string>
+    <string name="governor_conservative">Follows the load in small steps</string>
+    <string name="governor_ondemand">Jumps to the highest frequency under load</string>
+    <string name="keep_after_boot">Keep the profile after a restart</string>
+    <string name="keep_after_boot_summary">Off: starts with Balanced</string>
+    <string name="kernel_now">Governor in use: %1$s</string>
+    <string name="missing">This kernel doesn\'t offer it.</string>
+    <string name="profile">Profile</string>
+    <string name="profile_balanced">Balanced</string>
+    <string name="profile_balanced_about">As the ROM is tuned</string>
+    <string name="profile_battery">Battery</string>
+    <string name="profile_battery_about">Less heat, longer battery life</string>
+    <string name="profile_performance">Performance</string>
+    <string name="profile_performance_about">Faster, uses more power</string>
+    <string name="profile_custom">Custom</string>
+    <string name="profile_custom_about">Your own limits</string>
+    <string name="refresh_rate">Refresh rate</string>
+    <string name="refused">The kernel didn\'t accept some of the settings.</string>
+    <string name="reset_all_question">All settings will be deleted.</string>
+    <string name="start">Start</string>
+    <string name="stop">Stop</string>
+    <string name="stock">ROM default</string>
+    <string name="touch">Game touch</string>
+    <string name="touch_summary">Sensitivity, following, edges</string>
+    <string name="touch_about">Used in the apps where you turn on game touch.</string>
+    <string name="touch_sensitivity">Sensitivity</string>
+    <string name="touch_following">Finger following</string>
+    <string name="touch_edges">Edge protection</string>
+    <plurals name="apps_count">
+        <item quantity="one">%d app has its own settings</item>
+        <item quantity="other">%d apps have their own settings</item>
+    </plurals>
+</resources>

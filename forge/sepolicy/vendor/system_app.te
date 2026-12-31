@@ -1,0 +1,4 @@
+# Forge sets the clocks of the CPU and the GPU
+allow system_app sysfs_devices_system_cpu:file rw_file_perms;
+r_dir_file(system_app, vendor_sysfs_kgsl)
+allow system_app vendor_sysfs_kgsl:file w_file_perms;

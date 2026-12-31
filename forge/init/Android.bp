@@ -1,0 +1,11 @@
+//
+// SPDX-FileCopyrightText: 2026 Mutlu
+// SPDX-License-Identifier: Apache-2.0
+//
+
+prebuilt_etc {
+    name: "init.forge.rc",
+    src: "init.forge.rc",
+    sub_dir: "init",
+    vendor: true,
+}

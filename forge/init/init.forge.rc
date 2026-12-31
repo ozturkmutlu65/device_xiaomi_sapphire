@@ -1,0 +1,25 @@
+#
+# SPDX-FileCopyrightText: 2026 Mutlu
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Forge runs with the system UID and sets these. Late, as the GPU driver is a module.
+on property:sys.boot_completed=1
+    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
+    chmod 0644 /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
+    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
+    chmod 0644 /sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
+    chmod 0644 /sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy4/scaling_governor
+    chmod 0644 /sys/devices/system/cpu/cpufreq/policy4/scaling_governor
+    chown system system /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq
+    chmod 0644 /sys/devices/system/cpu/cpufreq/policy4/scaling_min_freq
+    chown system system /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq
+    chmod 0644 /sys/devices/system/cpu/cpufreq/policy4/scaling_max_freq
+    chown system system /sys/class/kgsl/kgsl-3d0/min_pwrlevel
+    chmod 0644 /sys/class/kgsl/kgsl-3d0/min_pwrlevel
+    chown system system /sys/class/kgsl/kgsl-3d0/max_pwrlevel
+    chmod 0644 /sys/class/kgsl/kgsl-3d0/max_pwrlevel
+    chown system system /sys/class/kgsl/kgsl-3d0/devfreq/governor
+    chmod 0644 /sys/class/kgsl/kgsl-3d0/devfreq/governor
