@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2027 Mutlu
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Disables the full workspace blur and zoom effects behind surfaces like the "All apps" panel
+         or the widget picker. -->
+    <bool name="reduce_workspace_blur_usage">true</bool>
+</resources>

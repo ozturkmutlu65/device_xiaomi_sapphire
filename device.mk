@@ -486,6 +486,8 @@ PRODUCT_PACKAGES += \
     WifiResCommon \
     WifiResTarget \
     FrameworksResSapphire \
+    Launcher3ResSapphire \
+    NexusLauncherResSapphire \
     SettingsProviderResSapphire \
     SettingsResSapphire \
     SystemUIResSapphire \
