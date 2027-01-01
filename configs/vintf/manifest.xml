@@ -1,6 +1,4 @@
 <manifest version="5.0" type="device" target-level="7">
-    <!-- The phone shipped with 5.15, the 6.18 kernel belongs to level 202604 -->
-    <kernel target-level="202604" />
     <hal format="hidl">
         <name>android.hardware.audio</name>
         <transport>hwbinder</transport>
