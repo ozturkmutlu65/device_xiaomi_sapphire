@@ -15,7 +15,7 @@ import android.util.Log
  */
 object AnimationSpeed {
     private const val STOCK = 1f
-    private const val FAST = 0.5f
+    private const val FAST = 0.8f
 
     fun init(context: Context) {
         val prefs = context.getSharedPreferences("animations", Context.MODE_PRIVATE)
