@@ -16,6 +16,7 @@ import android.os.PowerManager
 import android.os.SystemClock
 import android.provider.Settings.Global
 import android.service.quicksettings.TileService
+import com.android.forge.core.AnimationSpeed
 import com.android.forge.core.AppWatcher
 import com.android.forge.core.BootMemory
 import com.android.forge.core.Engine
@@ -140,6 +141,8 @@ object Forge {
                 }
             }
         }
+
+        scope.launch(Dispatchers.IO) { AnimationSpeed.init(app) }
 
         val panel = TouchPanel()
         scope.launch(Dispatchers.IO) {
