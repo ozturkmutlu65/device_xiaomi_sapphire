@@ -34,7 +34,8 @@ TARGET_SUPPORTS_OMX_SERVICE := false
 PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := xxhdpi
 
-PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
+# Android 17 has no kernel requirements for 7.3 to check against, its newest are for 6.18
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
 # A/B
 AB_OTA_POSTINSTALL_CONFIG += \
